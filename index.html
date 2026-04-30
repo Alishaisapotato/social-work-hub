@@ -158,17 +158,76 @@
             min-height: 40px;
             touch-action: manipulation;
             flex-shrink: 0;
+            /* Remove inline style dependency */
+            font-family: inherit;
+            font-weight: 400;
         }
-               nav button:hover {
+        nav button:hover {
             filter: brightness(0.95);
             transform: translateY(-1px);
         }
         nav button.active {
             font-weight: 700;
-            transform: translateY(-1px);
-            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
             border-width: 2px;
+            /* Default active state - fallback */
+            background: rgba(255,255,255,0.25);
+            border-color: rgba(255,255,255,0.5);
         }
+        
+        /* Individual button active states */
+        nav button[data-nav="home"].active {
+            background: #c8e6c9 !important;
+            color: #2c5f3f !important;
+            border-color: #a5d6a7 !important;
+        }
+        nav button[data-nav="cases"].active {
+            background: #ffecb3 !important;
+            color: #5d4037 !important;
+            border-color: #ffe082 !important;
+        }
+        nav button[data-nav="theories"].active {
+            background: #bbdefb !important;
+            color: #1a3a5c !important;
+            border-color: #90caf9 !important;
+        }
+        nav button[data-nav="theoryOfDay"].active {
+            background: #f8bbd0 !important;
+            color: #5d1a2c !important;
+            border-color: #f48fb1 !important;
+        }
+        nav button[data-nav="blog"].active {
+            background: #d1c4e9 !important;
+            color: #3d245c !important;
+            border-color: #b39ddb !important;
+        }
+        nav button[data-nav="encyclopedia"].active {
+            background: #b2dfdb !important;
+            color: #1a4a44 !important;
+            border-color: #80cbc4 !important;
+        }
+        nav button[data-nav="dictionary"].active {
+            background: #ffe0b2 !important;
+            color: #5d3a1a !important;
+            border-color: #ffcc80 !important;
+        }
+        nav button[data-nav="selfcare"].active {
+            background: #c8e6c9 !important;
+            color: #2c5f3f !important;
+            border-color: #a5d6a7 !important;
+        }
+        
+        /* Default states (non-active) */
+        nav button[data-nav="home"] { background: rgba(200,230,201,0.6); color: #2c5f3f; border-color: rgba(165,214,167,0.6); }
+        nav button[data-nav="cases"] { background: rgba(255,236,179,0.6); color: #5d4037; border-color: rgba(255,224,130,0.6); }
+        nav button[data-nav="theories"] { background: rgba(187,222,251,0.6); color: #1a3a5c; border-color: rgba(144,202,249,0.6); }
+        nav button[data-nav="theoryOfDay"] { background: rgba(248,187,208,0.6); color: #5d1a2c; border-color: rgba(244,143,177,0.6); }
+        nav button[data-nav="blog"] { background: rgba(209,196,233,0.6); color: #3d245c; border-color: rgba(179,157,219,0.6); }
+        nav button[data-nav="encyclopedia"] { background: rgba(178,223,219,0.6); color: #1a4a44; border-color: rgba(128,203,196,0.6); }
+        nav button[data-nav="dictionary"] { background: rgba(255,224,178,0.6); color: #5d3a1a; border-color: rgba(255,204,128,0.6); }
+        nav button[data-nav="selfcare"] { background: rgba(200,230,201,0.6); color: #2c5f3f; border-color: rgba(165,214,167,0.6); }
+        
         nav button:active {
             transform: scale(0.96);
             transition: transform 0.1s;
@@ -852,14 +911,14 @@
     <!-- ═══════════════ NAVIGATION ═══════════════ -->
     <nav>
         <div class="nav-container">
-             <button onclick="navigate('home')" class="active" data-nav="home" style="background:#c8e6c9; color:#2c5f3f; border:1px solid #a5d6a7;">🏠 Home</button>
-            <button onclick="navigate('cases')" data-nav="cases" style="background:#ffecb3; color:#5d4037; border:1px solid #ffe082;">🎮 Cases</button>
-            <button onclick="navigate('theories')" data-nav="theories" style="background:#bbdefb; color:#1a3a5c; border:1px solid #90caf9;">📚 Theories</button>
-            <button onclick="navigate('theoryOfDay')" data-nav="theoryOfDay" style="background:#f8bbd0; color:#5d1a2c; border:1px solid #f48fb1;">📅 Theory of Day</button>
-            <button onclick="navigate('blog')" data-nav="blog" style="background:#d1c4e9; color:#3d245c; border:1px solid #b39ddb;">✍️ Blog</button>
-            <button onclick="navigate('encyclopedia')" data-nav="encyclopedia" style="background:#b2dfdb; color:#1a4a44; border:1px solid #80cbc4;">📖 Encyclopedia</button>
-            <button onclick="navigate('dictionary')" data-nav="dictionary" style="background:#ffe0b2; color:#5d3a1a; border:1px solid #ffcc80;">📕 Dictionary</button>
-            <button onclick="navigate('selfcare')" data-nav="selfcare" style="background:#c8e6c9; color:#2c5f3f; border:1px solid #a5d6a7;">🌿 Self-Care</button>
+            <button onclick="navigate('home')" class="active" data-nav="home">🏠 Home</button>
+            <button onclick="navigate('cases')" data-nav="cases">🎮 Cases</button>
+            <button onclick="navigate('theories')" data-nav="theories">📚 Theories</button>
+            <button onclick="navigate('theoryOfDay')" data-nav="theoryOfDay">📅 Theory of Day</button>
+            <button onclick="navigate('blog')" data-nav="blog">✍️ Blog</button>
+            <button onclick="navigate('encyclopedia')" data-nav="encyclopedia">📖 Encyclopedia</button>
+            <button onclick="navigate('dictionary')" data-nav="dictionary">📕 Dictionary</button>
+            <button onclick="navigate('selfcare')" data-nav="selfcare">🌿 Self-Care</button>
         </div>
     </nav>
 
@@ -1420,7 +1479,7 @@
             { term: 'Client Self-Determination',
                 def: 'The ethical principle, central to social work, that clients have the right to make their own informed decisions about their lives, goals, and treatment — even when those decisions differ from what the practitioner would choose or recommend. Limited primarily by risk of serious harm to self or others.' },
             { term: 'Compassion Fatigue',
-                def: 'The emotional, physical, and spiritual depletion that results from the cumulative, emppathic demands of caring for others who are suffering. Sometimes called "the cost of caring." Related to but distinct from burnout and vicarious trauma.' },
+                def: 'The emotional, physical, and spiritual depletion that results from the cumulative, empathic demands of caring for others who are suffering. Sometimes called "the cost of caring." Related to but distinct from burnout and vicarious trauma.' },
             { term: 'Critical Reflection',
                 def: 'A deliberate, ongoing process of examining one\'s own assumptions, values, biases, emotional responses, power, and practice — not just to improve technique but to challenge taken-for-granted ways of thinking and acting, and to ensure practice is ethical, anti-oppressive, and client-centred.' },
             { term: 'Cultural Humility',
@@ -1569,26 +1628,32 @@
         // ──────────────────────────────────────────────
         //  NAVIGATION
         // ──────────────────────────────────────────────
-               function navigate(sectionId) {
+        function navigate(sectionId) {
             currentSection = sectionId;
+            
+            // Remove active class from all nav buttons
             document.querySelectorAll('nav button').forEach(b => {
                 b.classList.remove('active');
-                b.style.fontWeight = '';
-                b.style.boxShadow = '';
-                b.style.borderWidth = '';
             });
+            
+            // Add active class to the clicked button
             const btn = document.querySelector(`[data-nav="${sectionId}"]`);
             if (btn) {
                 btn.classList.add('active');
-                btn.style.fontWeight = '700';
-                btn.style.boxShadow = '0 2px 8px rgba(0,0,0,0.3)';
-                btn.style.borderWidth = '3px';
             }
+            
             renderSection(sectionId);
             window.scrollTo({ top: 0, behavior: 'smooth' });
+            
+            // For mobile: scroll the active button into view in the nav
+            if (btn && window.innerWidth < 768) {
+                setTimeout(() => {
+                    btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+                }, 100);
+            }
         }
 
-               function renderSection(id) {
+        function renderSection(id) {
             const main = document.getElementById('mainContent');
             main.className = 'section active';
             main.id = id + '-section';
@@ -1838,7 +1903,7 @@
         <h1>📖 Social Work Encyclopedia</h1>
         <p style="color:var(--muted);">Key topics, frameworks, and systems in Australian social work. Search or browse below.</p>
         <input type="text" class="search-box" placeholder="Search encyclopedia topics..." 
-          value="${filter}" onkeyup="navigate('encyclopedia'); renderEncyclopediaSearch(document.getElementById('mainContent').querySelector('.search-box').value);" aria-label="Search encyclopedia">
+          value="${filter}" onkeyup="renderEncyclopediaSearch(this.value);" aria-label="Search encyclopedia">
         <div id="encyclopediaEntries">
           ${entries.map(e => `
             <div class="encyclopedia-entry">
@@ -1878,10 +1943,10 @@
         <h1>📕 Social Work Dictionary</h1>
         <p style="color:var(--muted);">Key terms and concepts for social work students and practitioners.</p>
         <input type="text" class="search-box" placeholder="Search terms or definitions..." value="${filter}" 
-          onkeyup="navigate('dictionary'); renderDictionarySearch(document.getElementById('mainContent').querySelector('.search-box').value);" aria-label="Search dictionary">
+          onkeyup="renderDictionarySearch(this.value);" aria-label="Search dictionary">
         <div class="az-links">
-          ${letters.map(l => `<a href="javascript:void(0)" onclick="navigate('dictionary');renderDictionaryLetter('${l}');">${l}</a>`).join('')}
-          <a href="javascript:void(0)" onclick="navigate('dictionary');renderDictionaryLetter('');" style="background:#d0e8d0;">All</a>
+          ${letters.map(l => `<a href="javascript:void(0)" onclick="renderDictionaryLetter('${l}');">${l}</a>`).join('')}
+          <a href="javascript:void(0)" onclick="renderDictionaryLetter('');" style="background:#d0e8d0;">All</a>
         </div>
         <div id="dictionaryEntries">
           ${terms.map(t => `
