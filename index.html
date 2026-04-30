@@ -158,7 +158,6 @@
             min-height: 40px;
             touch-action: manipulation;
             flex-shrink: 0;
-            /* Remove inline style dependency */
             font-family: inherit;
             font-weight: 400;
         }
@@ -171,12 +170,19 @@
             transform: translateY(-2px);
             box-shadow: 0 4px 12px rgba(0,0,0,0.3);
             border-width: 2px;
-            /* Default active state - fallback */
-            background: rgba(255,255,255,0.25);
-            border-color: rgba(255,255,255,0.5);
         }
         
-        /* Individual button active states */
+        /* Default states (non-active) */
+        nav button[data-nav="home"] { background: rgba(200,230,201,0.6); color: #2c5f3f; border-color: rgba(165,214,167,0.6); }
+        nav button[data-nav="cases"] { background: rgba(255,236,179,0.6); color: #5d4037; border-color: rgba(255,224,130,0.6); }
+        nav button[data-nav="theories"] { background: rgba(187,222,251,0.6); color: #1a3a5c; border-color: rgba(144,202,249,0.6); }
+        nav button[data-nav="theoryOfDay"] { background: rgba(248,187,208,0.6); color: #5d1a2c; border-color: rgba(244,143,177,0.6); }
+        nav button[data-nav="blog"] { background: rgba(209,196,233,0.6); color: #3d245c; border-color: rgba(179,157,219,0.6); }
+        nav button[data-nav="encyclopedia"] { background: rgba(178,223,219,0.6); color: #1a4a44; border-color: rgba(128,203,196,0.6); }
+        nav button[data-nav="dictionary"] { background: rgba(255,224,178,0.6); color: #5d3a1a; border-color: rgba(255,204,128,0.6); }
+        nav button[data-nav="selfcare"] { background: rgba(200,230,201,0.6); color: #2c5f3f; border-color: rgba(165,214,167,0.6); }
+        
+        /* Active states for each button */
         nav button[data-nav="home"].active {
             background: #c8e6c9 !important;
             color: #2c5f3f !important;
@@ -217,16 +223,6 @@
             color: #2c5f3f !important;
             border-color: #a5d6a7 !important;
         }
-        
-        /* Default states (non-active) */
-        nav button[data-nav="home"] { background: rgba(200,230,201,0.6); color: #2c5f3f; border-color: rgba(165,214,167,0.6); }
-        nav button[data-nav="cases"] { background: rgba(255,236,179,0.6); color: #5d4037; border-color: rgba(255,224,130,0.6); }
-        nav button[data-nav="theories"] { background: rgba(187,222,251,0.6); color: #1a3a5c; border-color: rgba(144,202,249,0.6); }
-        nav button[data-nav="theoryOfDay"] { background: rgba(248,187,208,0.6); color: #5d1a2c; border-color: rgba(244,143,177,0.6); }
-        nav button[data-nav="blog"] { background: rgba(209,196,233,0.6); color: #3d245c; border-color: rgba(179,157,219,0.6); }
-        nav button[data-nav="encyclopedia"] { background: rgba(178,223,219,0.6); color: #1a4a44; border-color: rgba(128,203,196,0.6); }
-        nav button[data-nav="dictionary"] { background: rgba(255,224,178,0.6); color: #5d3a1a; border-color: rgba(255,204,128,0.6); }
-        nav button[data-nav="selfcare"] { background: rgba(200,230,201,0.6); color: #2c5f3f; border-color: rgba(165,214,167,0.6); }
         
         nav button:active {
             transform: scale(0.96);
@@ -697,215 +693,60 @@
         /* ═══════════════════════════════════════════
            RESPONSIVE BREAKPOINTS
            ═══════════════════════════════════════════ */
-
-        /* ── LAPTOP / DESKTOP (default, 1025px+) ── */
-        /* All styles above are the desktop defaults */
-        .card-grid.auto-fit {
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-        }
-
-        /* ── TABLET (768px - 1024px) ── */
         @media (max-width: 1024px) {
-            .card-grid.auto-fit {
-                grid-template-columns: repeat(2, 1fr);
-            }
-            .card-grid.cols-3 {
-                grid-template-columns: repeat(2, 1fr);
-            }
-            .section {
-                padding: var(--spacing-lg);
-            }
-            .modal {
-                max-width: 90vw;
-                padding: var(--spacing-lg);
-            }
+            .card-grid.auto-fit { grid-template-columns: repeat(2, 1fr); }
+            .card-grid.cols-3 { grid-template-columns: repeat(2, 1fr); }
+            .section { padding: var(--spacing-lg); }
+            .modal { max-width: 90vw; padding: var(--spacing-lg); }
         }
-
-        /* ── SMALL TABLET / LARGE PHONE (600px - 767px) ── */
         @media (max-width: 767px) {
-            .card-grid.auto-fit,
-            .card-grid.cols-2,
-            .card-grid.cols-3 {
+            .card-grid.auto-fit, .card-grid.cols-2, .card-grid.cols-3 {
                 grid-template-columns: repeat(2, 1fr);
                 gap: var(--spacing-sm);
             }
-            .section {
-                padding: var(--spacing-md);
-                border-radius: 8px;
-            }
-            .theory-category h3 {
-                display: block;
-                text-align: center;
-                font-size: var(--text-base);
-            }
-            .modal {
-                max-width: 95vw;
-                padding: var(--spacing-md);
-            }
-            nav button {
-                font-size: var(--text-xs);
-                padding: 0.4rem 0.5rem;
-            }
+            .section { padding: var(--spacing-md); border-radius: 8px; }
+            .theory-category h3 { display: block; text-align: center; font-size: var(--text-base); }
+            .modal { max-width: 95vw; padding: var(--spacing-md); }
+            nav button { font-size: var(--text-xs); padding: 0.4rem 0.5rem; }
         }
-
-        /* ── PHONE (up to 599px) ── */
         @media (max-width: 599px) {
-          nav {
-                padding: 0.3rem 0.15rem;
-            }
-            .nav-container {
-                gap: 0.3rem;
-                padding: 0.2rem 0.4rem;
-            }
-            nav button {
-                padding: 0.4rem 0.65rem;
-                font-size: 0.78rem;
-                min-height: 36px;
-                border-radius: 20px;
-            }
-            .card-grid.auto-fit,
-            .card-grid.cols-2,
-            .card-grid.cols-3 {
+            nav { padding: 0.3rem 0.15rem; }
+            .nav-container { gap: 0.3rem; padding: 0.2rem 0.4rem; }
+            nav button { padding: 0.4rem 0.65rem; font-size: 0.78rem; min-height: 36px; }
+            .card-grid.auto-fit, .card-grid.cols-2, .card-grid.cols-3 {
                 grid-template-columns: 1fr;
                 gap: var(--spacing-sm);
             }
-            .section {
-                padding: var(--spacing-sm);
-                border-radius: 6px;
-            }
-            h1 {
-                font-size: 1.4rem;
-            }
-            h2 {
-                font-size: 1.15rem;
-            }
-            h3 {
-                font-size: 1.05rem;
-            }
-            .modal {
-                padding: var(--spacing-sm);
-                max-height: 85vh;
-                border-radius: 8px;
-                margin: 0.5rem auto;
-            }
-            .modal .close-btn {
-                width: 32px;
-                height: 32px;
-                font-size: 1rem;
-                margin-bottom: -38px;
-                margin-right: -4px;
-            }
-            .choice-btn {
-                padding: 0.7rem 0.7rem;
-                font-size: 0.9rem;
-            }
-            .az-links {
-                justify-content: center;
-                gap: 0.2rem;
-            }
-            .az-links a {
-                padding: 0.3rem 0.45rem;
-                font-size: 0.8rem;
-                min-width: 30px;
-                min-height: 30px;
-            }
-            .breathing-circle {
-                width: 140px;
-                height: 140px;
-                font-size: 0.8rem;
-            }
-            .theory-of-day-card {
-                padding: var(--spacing-md);
-            }
-            .def-item {
-                padding: var(--spacing-xs) var(--spacing-sm);
-            }
-            .game-feedback {
-                font-size: 0.85rem;
-            }
-            #scrollTopBtn {
-                width: 40px;
-                height: 40px;
-                bottom: 15px;
-                right: 15px;
-                font-size: 1.1rem;
-            }
+            .section { padding: var(--spacing-sm); border-radius: 6px; }
+            h1 { font-size: 1.4rem; }
+            h2 { font-size: 1.15rem; }
+            h3 { font-size: 1.05rem; }
+            .modal { padding: var(--spacing-sm); max-height: 85vh; border-radius: 8px; }
+            .modal .close-btn { width: 32px; height: 32px; font-size: 1rem; }
+            .az-links { justify-content: center; gap: 0.2rem; }
+            .az-links a { padding: 0.3rem 0.45rem; font-size: 0.8rem; min-width: 30px; min-height: 30px; }
+            .breathing-circle { width: 140px; height: 140px; font-size: 0.8rem; }
         }
-
-        /* ── VERY SMALL PHONE (iPhone SE, etc. - up to 375px) ── */
         @media (max-width: 380px) {
-            nav button {
-                font-size: 0.75rem;
-                padding: 0.35rem 0.55rem;
-                min-height: 34px;
-            }
-            .section {
-                padding: 0.7rem 0.5rem;
-            }
-            .card {
-                padding: 0.7rem;
-            }
-            .choice-btn {
-                padding: 0.6rem 0.5rem;
-                font-size: 0.82rem;
-            }
-            .breathing-circle {
-                width: 120px;
-                height: 120px;
-                font-size: 0.75rem;
-            }
-            h1 {
-                font-size: 1.25rem;
-            }
-            h2 {
-                font-size: 1.05rem;
-            }
-            h3 {
-                font-size: 0.95rem;
-            }
-            .search-box {
-                font-size: 16px;
-                padding: 0.5rem;
-            }
+            nav button { font-size: 0.75rem; padding: 0.35rem 0.55rem; min-height: 34px; }
+            .section { padding: 0.7rem 0.5rem; }
+            .breathing-circle { width: 120px; height: 120px; font-size: 0.75rem; }
         }
-
-        /* ── LARGE DESKTOP (1400px+) ── */
         @media (min-width: 1400px) {
-            main {
-                max-width: 1300px;
-            }
-            .card-grid.auto-fit {
-                grid-template-columns: repeat(3, 1fr);
-            }
-            .section {
-                padding: 3rem;
-            }
+            main { max-width: 1300px; }
+            .card-grid.auto-fit { grid-template-columns: repeat(3, 1fr); }
+            .section { padding: 3rem; }
         }
-
-        /* ═══════════════════════════════════════════
-           PRINT STYLES
-           ═══════════════════════════════════════════ */
         @media print {
-            nav, #scrollTopBtn, .modal-overlay {
-                display: none !important;
-            }
-            .section {
-                box-shadow: none;
-                border: 1px solid #ccc;
-            }
-            body {
-                font-size: 12pt;
-                line-height: 1.5;
-            }
+            nav, #scrollTopBtn, .modal-overlay { display: none !important; }
+            .section { box-shadow: none; border: 1px solid #ccc; }
+            body { font-size: 12pt; line-height: 1.5; }
         }
     </style>
 </head>
 <body>
 
-    <!-- Skip link for keyboard users -->
     <a href="#mainContent" class="skip-link">Skip to main content</a>
-
-    <!-- Scroll to top button -->
     <button id="scrollTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Scroll to top">↑</button>
 
     <!-- ═══════════════ NAVIGATION ═══════════════ -->
@@ -922,8 +763,17 @@
         </div>
     </nav>
 
-    <!-- ═══════════════ MAIN CONTENT ═══════════════ -->
-    <main id="mainContent"></main>
+    <!-- ═══════════════ ALL SECTIONS (hidden/shown via JS) ═══════════════ -->
+    <main id="mainContent">
+        <div id="home-section" class="section active"></div>
+        <div id="cases-section" class="section"></div>
+        <div id="theories-section" class="section"></div>
+        <div id="theoryOfDay-section" class="section"></div>
+        <div id="blog-section" class="section"></div>
+        <div id="encyclopedia-section" class="section"></div>
+        <div id="dictionary-section" class="section"></div>
+        <div id="selfcare-section" class="section"></div>
+    </main>
 
     <!-- ═══════════════ MODALS ═══════════════ -->
     <div class="modal-overlay" id="gameModal">
@@ -1172,14 +1022,14 @@
                         name: 'Intersectional Feminist Theory',
                         origin: 'Kimberlé Crenshaw, Patricia Hill Collins, bell hooks',
                         desc: 'Gender oppression cannot be understood in isolation. It intersects with race, class, sexuality, ability, and other identity dimensions to create unique, compounding experiences.',
-                        full: '<p>Crenshaw\'s metaphor of intersecting roads: a person standing at an intersection can be hit by traffic from multiple directions. A Black woman, for example, experiences racism and sexism simultaneously in ways not captured by "race-only" or "gender-only" frameworks. Her experience is not "race + gender" but something distinct.</p><p>Collins\' matrix of domination describes how systems of oppression are interlocking and mutually reinforcing.</p><p><strong>Application:</strong> Culturally responsive and identity-affirming practice, understanding complex client experiences that don\'t fit single-category analysis, inclusive policy development, recognising that services may be accessible to some but not all women.</p>'
+                        full: '<p>Crenshaw\'s metaphor of intersecting roads: a person standing at an intersection can be hit by traffic from multiple directions. A Black woman, for example, experiences racism and sexism simultaneously in ways not captured by "race-only" or "gender-only" frameworks.</p><p><strong>Application:</strong> Culturally responsive and identity-affirming practice, understanding complex client experiences that don\'t fit single-category analysis, inclusive policy development.</p>'
                     },
                     {
                         id: 'maram',
                         name: 'Family Violence Frameworks (e.g., MARAM)',
                         origin: 'Victorian Government (Royal Commission into Family Violence)',
                         desc: 'Structured, multi-agency frameworks for identifying, assessing, and managing family violence risk across universal and specialist services.',
-                        full: '<p><strong>MARAM (Multi-Agency Risk Assessment and Management Framework) Principles:</strong> Survivor-centred and trauma-informed, perpetrator accountability (keeping the focus on the person using violence), intersectional understanding, information sharing for safety and risk management, coordinated and collaborative responses across service systems.</p><p>MARAM is legislated in Victoria and has influenced family violence policy and practice nationally. All social workers should be familiar with their jurisdiction\'s family violence framework.</p><p><strong>Application:</strong> Mandatory for prescribed organisations in Victoria. Relevant for all social workers in family services, health, mental health, justice, child protection, and community sectors.</p>'
+                        full: '<p><strong>MARAM Principles:</strong> Survivor-centred and trauma-informed, perpetrator accountability, intersectional understanding, information sharing for safety, coordinated and collaborative responses.</p><p><strong>Application:</strong> Mandatory for prescribed organisations in Victoria. Relevant for all social workers in family services, health, mental health, justice, child protection, and community sectors.</p>'
                     }
                 ]
             },
@@ -1191,21 +1041,21 @@
                         name: 'Indigenous Standpoint Theory',
                         origin: 'Aileen Moreton-Robinson, Torres Strait Islander scholars',
                         desc: 'Centres Indigenous ways of knowing, being, and doing. Challenges the colonial gaze that positions Indigenous peoples as objects of study rather than knowledge-holders.',
-                        full: '<p>Indigenous standpoint theory asserts that knowledge is situated — what we know depends on where we stand. Indigenous peoples have unique epistemological positions grounded in their lived experience of colonisation, culture, and connection to Country.</p><p>This is not about "giving Indigenous people a voice" (they already have one) but about non-Indigenous practitioners learning to listen, de-centre themselves, and recognise the limitations of Western knowledge systems.</p><p><strong>Application:</strong> Decolonising social work curricula and practice, culturally safe research, understanding the limitations of Western theories in Indigenous contexts, recognising Indigenous sovereignty and self-determination.</p>'
+                        full: '<p>Indigenous standpoint theory asserts that knowledge is situated — what we know depends on where we stand. Indigenous peoples have unique epistemological positions grounded in their lived experience of colonisation, culture, and connection to Country.</p><p><strong>Application:</strong> Decolonising social work curricula and practice, culturally safe research, recognising Indigenous sovereignty and self-determination.</p>'
                     },
                     {
                         id: 'decolonising',
                         name: 'Decolonising / Emancipatory Frameworks',
                         origin: 'Frantz Fanon, Linda Tuhiwai Smith, Indigenous scholars globally',
                         desc: 'Actively identifying and dismantling the intellectual, cultural, and structural legacies of colonialism in social work knowledge and practice.',
-                        full: '<p>Decolonisation is not a metaphor, a feeling, or a diversity initiative — it requires material change: returning land and resources, restoring sovereignty and self-determination, dismantling colonial structures in welfare, health, education, and justice systems.</p><p>In social work, decolonisation demands: acknowledging the profession\'s historical complicity in colonial projects (including the Stolen Generations), asking whose knowledge counts and is taught, challenging the universality of Western theories, and centring Indigenous leadership and knowledge.</p><p><strong>Application:</strong> Aboriginal community-controlled organisations, cultural supervision, anti-racism work in organisations, policy reform, critical examination of social work\'s own foundations.</p>'
+                        full: '<p>Decolonisation is not a metaphor — it requires material change: returning land and resources, restoring sovereignty, dismantling colonial structures in welfare, health, education, and justice systems.</p><p><strong>Application:</strong> Aboriginal community-controlled organisations, cultural supervision, anti-racism work, critical examination of social work\'s own foundations.</p>'
                     },
                     {
                         id: 'dadirri',
                         name: 'Deep Listening (Dadirri)',
-                        origin: 'Dr Miriam-Rose Ungunmerr-Baumann (Ngangikurungkurr people, Northern Territory)',
-                        desc: 'An ancient Aboriginal practice of deep, respectful, contemplative listening — to Country, to community, to each other, and to the stillness within oneself.',
-                        full: '<p>Dadirri is about tuning in with deep awareness, waiting quietly on the spirit to guide. Dr Ungunmerr-Baumann describes it as a spiritual gift: "In our language, Dadirri means inner, deep listening and quiet, still awareness. It is a \'tuning in\' experience."</p><p>Dadirri is not a technique or intervention to be extracted and applied — it is a way of being that non-Indigenous social workers can learn from and honour when working with Aboriginal and Torres Strait Islander peoples. It teaches us to slow down, to be present, to truly hear.</p><p><strong>Application:</strong> Building genuine, respectful relationships with Aboriginal clients and communities, reflective practice, group work, community development, and personal wellbeing.</p>'
+                        origin: 'Dr Miriam-Rose Ungunmerr-Baumann (Ngangikurungkurr people, NT)',
+                        desc: 'An ancient Aboriginal practice of deep, respectful, contemplative listening — to Country, community, each other, and the stillness within.',
+                        full: '<p>Dadirri is about tuning in with deep awareness. Dr Ungunmerr-Baumann: "In our language, Dadirri means inner, deep listening and quiet, still awareness."</p><p><strong>Application:</strong> Building genuine relationships with Aboriginal clients and communities, reflective practice, personal wellbeing.</p>'
                     }
                 ]
             },
@@ -1216,249 +1066,206 @@
                         id: 'social-learning',
                         name: 'Social Learning Theory',
                         origin: 'Albert Bandura',
-                        desc: 'People learn through observation, modelling, and imitation of others within a social context. Behaviour is influenced by seeing what others do and the consequences they experience.',
-                        full: '<p><strong>Key Concepts:</strong> Observational learning (vicarious learning), modelling (demonstrating behaviour), vicarious reinforcement (seeing others rewarded or punished), self-efficacy (belief in one\'s ability to succeed). Bandura\'s famous Bobo doll experiments demonstrated that children imitate observed aggressive behaviour.</p><p><strong>Application:</strong> Parenting programs (parents model behaviour), understanding intergenerational patterns of violence and coping, behaviour change interventions, youth work, psychoeducation groups.</p>'
+                        desc: 'People learn through observation, modelling, and imitation of others within a social context.',
+                        full: '<p><strong>Key Concepts:</strong> Observational learning, modelling, vicarious reinforcement, self-efficacy. Bandura\'s Bobo doll experiments demonstrated that children imitate observed behaviour.</p><p><strong>Application:</strong> Parenting programs, understanding intergenerational patterns, behaviour change interventions, youth work.</p>'
                     },
                     {
                         id: 'conflict-theory',
                         name: 'Conflict Theory',
                         origin: 'Karl Marx, Max Weber, Ralf Dahrendorf',
-                        desc: 'Society is characterised by competition for limited resources. Social order is maintained through power, coercion, and domination rather than consensus or shared values.',
-                        full: '<p>Conflict theory challenges functionalist views that society works harmoniously for the benefit of all. It highlights how dominant groups use economic, political, ideological, and coercive means to maintain their advantage and control over resources.</p><p><strong>Application:</strong> Understanding structural inequality and why it persists, analysing power in organisations and communities, advocacy and activism, policy critique, community organising and social movements.</p>'
+                        desc: 'Society is characterised by competition for limited resources. Social order is maintained through power and domination rather than consensus.',
+                        full: '<p>Conflict theory highlights how dominant groups use economic, political, and ideological means to maintain advantage.</p><p><strong>Application:</strong> Understanding structural inequality, analysing power in organisations, advocacy and activism, policy critique.</p>'
                     },
                     {
                         id: 'social-exchange',
                         name: 'Social Exchange Theory',
                         origin: 'George Homans, Peter Blau',
-                        desc: 'Social behaviour results from an exchange process. People weigh the perceived costs and benefits of relationships, interactions, and decisions.',
-                        full: '<p>People tend to seek relationships and interactions that maximise rewards and minimise costs. While this can seem individualistic, it helps explain why clients may maintain relationships that appear harmful (when perceived alternatives are worse), why they engage or disengage from services, or why they resist change.</p><p><strong>Application:</strong> Relationship counselling, understanding service engagement and disengagement, family dynamics, decision-making in situations of limited options (e.g., why a woman stays in a violent relationship).</p>'
-                    },
-                    {
-                        id: 'rational-choice',
-                        name: 'Rational Choice Theory',
-                        origin: 'Gary Becker, James Coleman',
-                        desc: 'Individuals make decisions by rationally calculating what will best serve their self-interest, given available information and constraints.',
-                        full: '<p>While criticised for assuming perfect information, stable preferences, and ignoring emotion/social context, rational choice theory can help practitioners understand client decision-making — especially when combined with theories that account for structural constraints, trauma, and emotion.</p><p><strong>Application:</strong> Understanding help-seeking behaviour, treatment adherence and non-adherence, why clients make choices that seem puzzling or "irrational" to practitioners (they may be rational within the client\'s context and constraints).</p>'
+                        desc: 'Social behaviour results from an exchange process where people weigh perceived costs and benefits of relationships and decisions.',
+                        full: '<p>Helps explain why clients may maintain relationships that appear harmful when perceived alternatives are worse.</p><p><strong>Application:</strong> Relationship counselling, understanding service engagement, family dynamics.</p>'
                     },
                     {
                         id: 'critical-race-theory',
                         name: 'Critical Race Theory (CRT)',
-                        origin: 'Derrick Bell, Kimberlé Crenshaw, Richard Delgado, Jean Stefancic',
-                        desc: 'Racism is not an aberration but an ordinary, embedded feature of legal systems, policies, and social institutions. It operates regardless of individual intent.',
-                        full: '<p><strong>CRT Tenets:</strong> (1) Racism is ordinary, not aberrational — it is the usual way society operates, (2) Interest convergence — racial progress tends to occur when it also serves the interests of the dominant (white) group, (3) Race is a social construction, not a biological reality, (4) Storytelling, counter-narratives, and lived experience are legitimate and essential forms of knowledge that challenge dominant narratives.</p><p><strong>Application:</strong> Anti-racist social work practice, understanding racial disparities in child protection, criminal justice, health, and education, culturally safe and accountable practice, transforming organisational cultures and policies.</p>'
+                        origin: 'Derrick Bell, Kimberlé Crenshaw, Richard Delgado',
+                        desc: 'Racism is not an aberration but an ordinary, embedded feature of legal systems, policies, and social institutions.',
+                        full: '<p><strong>CRT Tenets:</strong> Racism is ordinary; interest convergence; race is a social construction; counter-narratives and lived experience are essential knowledge.</p><p><strong>Application:</strong> Anti-racist social work practice, understanding racial disparities in child protection and criminal justice, transforming organisational cultures.</p>'
                     },
                     {
                         id: 'generalist-eclectic',
                         name: 'Generalist-Eclectic Approach',
                         origin: 'Social work education tradition',
-                        desc: 'Drawing flexibly and critically from multiple theories and methods to provide comprehensive, tailored, evidence-informed practice responsive to the client, context, and presenting issues.',
-                        full: '<p>The generalist-eclectic social worker does not adhere rigidly to a single theoretical orientation. Instead, they develop a broad, integrated toolkit of knowledge and skills, drawing on different theories based on: the client\'s unique situation and preferences, the practice context and setting, the best available evidence, and the worker\'s critical reflection on what is most appropriate.</p><p><strong>Application:</strong> This is the dominant approach taught in Australian BSW and MSW programs. It prepares graduates for the diverse, complex, and unpredictable realities of social work practice across different fields, populations, and settings.</p>'
+                        desc: 'Drawing flexibly from multiple theories and methods to provide comprehensive, tailored, evidence-informed practice.',
+                        full: '<p>The generalist-eclectic social worker develops a broad toolkit, drawing on different theories based on: the client\'s situation, the practice context, best evidence, and critical reflection.</p><p><strong>Application:</strong> The dominant approach in Australian BSW/MSW programs, preparing graduates for diverse, complex practice realities.</p>'
                     }
                 ]
             }
         ];
 
-        // Flatten all theories for easy lookup
         const allTheories = theoryCategories.flatMap(c => c.theories);
 
         // ──────────────────────────────────────────────
-        //  DATA: CASE STUDIES (WITH BRANCHING CHOICES)
+        //  DATA: CASE STUDIES
         // ──────────────────────────────────────────────
         const caseStudies = [
             {
                 id: 'cs1',
                 title: 'Dual Relationship in a Rural Community',
                 category: 'Ethics & Boundaries',
-                summary: 'You are the only social worker in a small rural town. Your new client turns out to be your child\'s classroom teacher. How do you navigate this ethically?',
-                intro: `<p><strong>Scenario:</strong> You are a social worker in a rural town with one primary school and extremely limited mental health services. You begin seeing a new client, Emma (34), for counselling related to anxiety and depression. During the first session, you realise Emma is your 8-year-old daughter's Year 3 teacher. Emma does not yet know this connection. The nearest alternative counsellor is a 90-minute drive away, and Emma has been on a waiting list for months.</p>
-        <p><strong>What do you do first?</strong></p>`,
+                summary: 'You are the only social worker in a small rural town. Your new client turns out to be your child\'s classroom teacher.',
+                intro: `<p><strong>Scenario:</strong> You are a social worker in a rural town with one primary school and extremely limited mental health services. You begin seeing a new client, Emma (34), for counselling related to anxiety and depression. During the first session, you realise Emma is your 8-year-old daughter's Year 3 teacher. Emma does not yet know this connection. The nearest alternative counsellor is a 90-minute drive away.</p><p><strong>What do you do first?</strong></p>`,
                 stages: [
                     {
                         id: 's1',
                         prompt: 'Your immediate next step:',
                         choices: [
-                            { text: 'Continue the session as normal and decide how to handle it later.',
-                                feedback: 'This avoids immediate disruption but delays addressing the ethical issue. The AASW Code of Ethics (2020, s.5.1.4) requires proactive, timely management of dual relationships to prevent harm. Delaying may also create awkwardness if Emma later discovers the connection on her own.',
+                            { text: 'Continue the session as normal and decide later.',
+                                feedback: 'This delays addressing the ethical issue. The AASW Code of Ethics requires proactive management of dual relationships.',
                                 rating: 'caution', next: 's2' },
-                            { text: 'Immediately disclose the connection to Emma and discuss options collaboratively.',
-                                feedback: 'This demonstrates transparency, respect for client autonomy, and professional integrity — core social work values. Emma has the right to make an informed choice about her care with full knowledge of the dual relationship. The AASW Code supports honest, proactive management of conflicts of interest.',
+                            { text: 'Immediately disclose the connection and discuss options collaboratively.',
+                                feedback: 'Transparency and client autonomy are core values. Emma has the right to make an informed choice.',
                                 rating: 'good', next: 's2' },
-                            { text: 'End the session and refer Emma to the distant service without much discussion.',
-                                feedback: 'This prioritises avoiding the dual relationship but may cause significant harm: it abruptly ends a therapeutic session, removes choice from the client, and imposes a substantial practical barrier (90-minute drive) that may mean Emma receives no care at all. Client wellbeing must be balanced with boundary management.',
+                            { text: 'End the session and refer Emma to the distant service.',
+                                feedback: 'This removes client choice and imposes a significant practical barrier that may mean Emma receives no care.',
                                 rating: 'poor', next: 's2' }
                         ]
                     },
                     {
                         id: 's2',
-                        prompt: 'Emma says she values the therapeutic connection you\'ve started and wants to continue with you. Your daughter\'s parent-teacher interview is next week, and you\'ll be attending. Emma also teaches your daughter daily. What do you do?',
+                        prompt: 'Emma wants to continue with you. Your daughter\'s parent-teacher interview is next week. What do you do?',
                         choices: [
-                            { text: 'Develop a clear, written boundaries plan collaboratively with Emma covering how you\'ll manage overlapping roles, including the parent-teacher interview.',
-                                feedback: 'This is excellent practice. A collaboratively developed boundaries plan is consistent with the AASW Code of Ethics (2020) and the rural practice literature, which recognises that dual relationships in small communities are often unavoidable and must be thoughtfully managed, not eliminated. Document the plan, seek supervision (even via telehealth if needed), and review it regularly.',
+                            { text: 'Develop a written boundaries plan collaboratively covering all overlapping roles.',
+                                feedback: 'Excellent practice. Document the plan, seek supervision, and review it regularly.',
                                 rating: 'good' },
-                            { text: 'Continue counselling Emma but arrange for your partner to handle all school-related interactions, avoiding the parent-teacher interview entirely.',
-                                feedback: 'This is a workable partial strategy but places significant burden on you and your family. It also doesn\'t address the ongoing daily reality that Emma teaches your daughter. A more sustainable, transparent, collaboratively developed plan is needed that includes all stakeholders\' needs.',
+                            { text: 'Continue but arrange for your partner to handle all school interactions.',
+                                feedback: 'A partial strategy that doesn\'t address the daily reality of the dual relationship.',
                                 rating: 'caution' },
-                            { text: 'Tell Emma that on reflection, the dual relationship is too complex and refer her to the distant service, even though she wants to continue with you.',
-                                feedback: 'While ethical caution is understandable, unilateral decision-making removes client autonomy. If after honest, collaborative discussion it becomes clear that the dual relationship cannot be safely managed, this may be appropriate — but it should be reached together with Emma, not imposed on her.',
+                            { text: 'Refer Emma to the distant service despite her wishes.',
+                                feedback: 'Unilateral decision-making removes client autonomy. This should be reached together, not imposed.',
                                 rating: 'caution' }
                         ]
                     }
                 ],
-                reflection: `<h3>Key Learning Points</h3>
-        <ul>
-          <li>Dual relationships in small and rural communities are <strong>often unavoidable</strong> — the ethical task is thoughtful <strong>management</strong>, not elimination.</li>
-          <li><strong>Transparency and client involvement</strong> in boundary decisions are essential. Emma has the right to make an informed choice.</li>
-          <li>The <strong>AASW Code of Ethics (2020), s.5.1.4</strong> specifically addresses conflicts of interest and dual/multiple relationships.</li>
-          <li>Always <strong>document your decision-making process</strong> and seek supervision — even if it must be via phone or telehealth.</li>
-          <li>Rural practice requires flexibility, creativity, and community awareness. Rigid application of urban-derived ethical rules can be unhelpful.</li>
-        </ul>`
+                reflection: `<h3>Key Learning Points</h3><ul><li>Dual relationships in rural communities are often unavoidable — the task is thoughtful management, not elimination.</li><li>Transparency and client involvement in boundary decisions are essential.</li><li>Document your decision-making and seek supervision.</li></ul>`
             },
             {
                 id: 'cs2',
-                title: 'Child Protection & Cultural Safety with an Aboriginal Family',
+                title: 'Child Protection & Cultural Safety',
                 category: 'Child Protection & Cultural Safety',
-                summary: 'A mandatory report has been made about three Aboriginal children being cared for by their grandmother and aunties. The family strongly resists formal child protection intervention.',
-                intro: `<p><strong>Scenario:</strong> You are a social worker in a statutory child protection team. A mandatory report has been made regarding three Aboriginal children (aged 4, 7, and 10) whose mother, Aunty Jean, is currently struggling with substance use. The children are being cared for by their grandmother and two aunties in a culturally appropriate family arrangement — they are safe, fed, attending school, and connected to culture.</p>
-        <p>However, the family strongly resists formal kinship care or any child protection intervention, expressing deep, multigenerational distrust of "welfare" due to Stolen Generations history. Your team manager says the file must be formally investigated because the care arrangement is not legally recognised.</p>
-        <p><strong>What is your first step?</strong></p>`,
+                summary: 'A mandatory report about three Aboriginal children being cared for by grandmother and aunties. The family resists formal intervention.',
+                intro: `<p><strong>Scenario:</strong> Three Aboriginal children are being safely cared for by their grandmother and aunties while their mother struggles with substance use. The family deeply distrusts "welfare" due to Stolen Generations history. Your manager insists on formal investigation.</p><p><strong>What is your first step?</strong></p>`,
                 stages: [
                     {
                         id: 's1',
                         prompt: 'Your first step:',
                         choices: [
-                            { text: 'Visit the family with a straightforward but kind explanation of the legal requirements and the need to formalise the care arrangement.',
-                                feedback: 'This approach, even when delivered kindly, is likely to activate intergenerational trauma and replicate colonial patterns of the state imposing its authority on Aboriginal families. Trust and cultural safety must be established before discussing legal requirements. The Aboriginal and Torres Strait Islander Child Placement Principle (ATSICPP) emphasises partnership, not imposition.',
+                            { text: 'Visit the family with a kind explanation of legal requirements.',
+                                feedback: 'This may activate intergenerational trauma. Trust must be established first.',
                                 rating: 'caution', next: 's2' },
-                            { text: 'Consult with the local Aboriginal community-controlled organisation and/or an Aboriginal Elder or cultural consultant before engaging the family.',
-                                feedback: 'This is culturally safe, best-practice. The ATSICPP explicitly prioritises partnership with Aboriginal community-controlled organisations and self-determination. Seeking cultural guidance first respects community authority, builds your own cultural understanding, and is far more likely to lead to a safe, acceptable outcome for the family. The AASW Code of Ethics supports culturally responsive and respectful practice.',
+                            { text: 'Consult with the local Aboriginal community-controlled organisation first.',
+                                feedback: 'Culturally safe, best-practice. The ATSICPP prioritises partnership with Aboriginal organisations.',
                                 rating: 'good', next: 's2' },
-                            { text: 'Tell your manager this case is too complex and ask to be assigned to other cases instead.',
-                                feedback: 'Avoiding the case does not help the family and may leave children potentially at risk. It also shifts responsibility onto another worker who may have less cultural understanding. The ethical obligation is to engage appropriately, not to withdraw. Your professional development requires learning to work effectively and safely in these complex situations.',
+                            { text: 'Ask to be reassigned to other cases.',
+                                feedback: 'Avoiding the case doesn\'t help the family and shifts responsibility.',
                                 rating: 'poor', next: 's2' }
                         ]
                     },
                     {
                         id: 's2',
-                        prompt: 'Through respectful consultation with the local Aboriginal community-controlled organisation, you learn that the family arrangement is culturally appropriate, the children are well cared for, and the community endorses the arrangement. Your manager still insists that a formal child protection assessment must be completed because "that\'s the procedure." What do you do?',
+                        prompt: 'The community endorses the arrangement. Your manager still insists on formal assessment. What do you do?',
                         choices: [
-                            { text: 'Document the community consultation thoroughly, frame it as a culturally appropriate safety assessment, and advocate to your manager (and their supervisor if needed) that the arrangement meets the children\'s needs under the ATSICPP.',
-                                feedback: 'This is strong, values-based advocacy grounded in the ATSICPP and the AASW Code of Ethics. You are using your professional authority to challenge rigid proceduralism with culturally informed evidence. The ATSICPP prioritises placement with family, kin, and community. Document the community\'s endorsement as a legitimate safety assessment, and escalate respectfully to senior management if needed.',
+                            { text: 'Document the community consultation as a culturally appropriate safety assessment and advocate to management.',
+                                feedback: 'Strong, values-based advocacy grounded in the ATSICPP and Code of Ethics.',
                                 rating: 'good' },
-                            { text: 'Follow your manager\'s instructions without question. After all, they are your supervisor and you don\'t want to risk your placement or job.',
-                                feedback: 'Uncritical compliance with directives that may harm culturally diverse families is ethically problematic. Social workers have a professional and ethical obligation to challenge practices that may be discriminatory or harmful — even (perhaps especially) when directed by supervisors. The AASW Code of Ethics supports ethical courage and advocacy. There are respectful ways to raise concerns within organisational hierarchies.',
+                            { text: 'Follow your manager\'s instructions without question.',
+                                feedback: 'Uncritical compliance with potentially harmful directives is ethically problematic.',
                                 rating: 'caution' },
-                            { text: 'Suggest referring the family to the Aboriginal community-controlled organisation and closing the statutory file, arguing that the community is best placed to support this family.',
-                                feedback: 'This approach has merit (community control is ideal) but may be premature. Closing the file without proper assessment documentation could leave the family vulnerable to future mandatory reports and intervention. A more robust approach documents the community consultation as a culturally appropriate assessment, satisfying procedural requirements while respecting community authority.',
+                            { text: 'Suggest referring to the Aboriginal organisation and closing the file.',
+                                feedback: 'Community control is ideal but may leave the family vulnerable without proper documentation.',
                                 rating: 'caution' }
                         ]
                     }
                 ],
-                reflection: `<h3>Key Learning Points</h3>
-        <ul>
-          <li>The <strong>Aboriginal and Torres Strait Islander Child Placement Principle (ATSICPP)</strong> must guide all child protection work with Aboriginal and Torres Strait Islander families. Its five elements are Prevention, Partnership, Placement, Participation, and Connection.</li>
-          <li><strong>Cultural safety</strong> requires non-Indigenous practitioners to acknowledge power imbalances, address the ongoing impacts of colonisation and the Stolen Generations, and practice cultural humility.</li>
-          <li>Consultation with <strong>Aboriginal community-controlled organisations, Elders, and cultural consultants</strong> is not optional or supplementary — it is essential, core practice.</li>
-          <li>Social workers have an <strong>ethical obligation to challenge</strong> practices, policies, and directives that may harm culturally diverse communities.</li>
-          <li><strong>Document everything</strong> — frame community consultation as a legitimate, culturally appropriate assessment, not as "extra" or "soft" information.</li>
-        </ul>`
+                reflection: `<h3>Key Learning Points</h3><ul><li>The ATSICPP must guide all child protection work with Aboriginal families.</li><li>Consultation with Aboriginal organisations is essential, not optional.</li><li>Social workers have an ethical obligation to challenge harmful practices.</li></ul>`
             },
             {
                 id: 'cs3',
                 title: 'Mandatory Reporting & Adolescent Self-Harm',
                 category: 'Ethics & Duty of Care',
-                summary: 'A 15-year-old client discloses self-harm but begs you not to tell their parents, who are "barely coping." They are not suicidal. What do you do?',
-                intro: `<p><strong>Scenario:</strong> Jamal (15) has been seeing you for school-based counselling for five sessions. Today, he discloses that he has been cutting himself on his upper thighs where no one can see. He is not suicidal — "It just helps me feel something when I'm completely numb. It's the only thing that works." He makes you promise not to tell anyone, especially his parents, whom he describes as "barely coping with work and my sister's medical stuff. They don't need this too."</p>
-        <p>In your jurisdiction, mandatory reporting applies when a child is at risk of significant harm. Self-harm without suicidal intent falls into a "grey area" — it is concerning but may not meet the legislative threshold. Your school's policy, however, requires parental notification for any disclosure of self-harm.</p>
-        <p><strong>What is your immediate therapeutic response?</strong></p>`,
+                summary: 'A 15-year-old discloses self-harm but begs you not to tell their parents. They are not suicidal.',
+                intro: `<p><strong>Scenario:</strong> Jamal (15) discloses cutting himself but is not suicidal. He begs you not to tell his "barely coping" parents. School policy requires parental notification for any self-harm disclosure.</p><p><strong>What is your immediate therapeutic response?</strong></p>`,
                 stages: [
                     {
                         id: 's1',
                         prompt: 'Your immediate response:',
                         choices: [
-                            { text: 'Thank Jamal for his courage and trust, explore the self-harm in more detail (frequency, triggers, function), and gently discuss what confidentiality means and its limits.',
-                                feedback: 'This is the most therapeutic and ethical immediate response. You validate his courage in disclosing, gather detailed information to properly assess risk and understand the function of the behaviour, and honestly discuss confidentiality before any decisions about disclosure are made. This maintains trust while being transparent about your obligations.',
+                            { text: 'Thank him for his trust, explore the self-harm in detail, and gently discuss confidentiality limits.',
+                                feedback: 'The most therapeutic response. Validates courage, gathers information, and is transparent about obligations.',
                                 rating: 'good', next: 's2' },
-                            { text: 'Tell Jamal that school policy requires you to inform his parents immediately, and you must do this now. Call his parents during the session.',
-                                feedback: 'While school policy does require parental notification, immediate action without therapeutic discussion can rupture the trust Jamal has taken five sessions to build and may significantly increase his distress. This is not a medical emergency — you have time to plan collaboratively. Policy should guide professional judgment, not replace it entirely.',
+                            { text: 'Tell him policy requires you to call his parents immediately and do so during the session.',
+                                feedback: 'Immediate action without discussion can rupture trust. This is not an emergency — you have time.',
                                 rating: 'caution', next: 's2' },
-                            { text: 'Promise Jamal you will keep this completely confidential to maintain his trust. He needs an adult who will keep his confidence.',
-                                feedback: 'Making an unconditional confidentiality promise that you may not be able to keep (due to duty of care, policy, or legal obligations) is ethically problematic. If disclosure later becomes necessary, it will feel like a significant betrayal. Honesty about the limits of confidentiality, delivered with care, actually builds rather than undermines trust in the long term.',
+                            { text: 'Promise complete confidentiality to maintain his trust.',
+                                feedback: 'Making promises you may not be able to keep is ethically problematic and can feel like betrayal later.',
                                 rating: 'poor', next: 's2' }
                         ]
                     },
                     {
                         id: 's2',
-                        prompt: 'You assess that Jamal is not actively suicidal, but the self-harm serves as a coping mechanism for significant underlying emotional distress (possibly depression). He is adamant about not involving his parents. Your school policy states that parents must be notified of any self-harm disclosure. You have a good relationship with Jamal\'s parents from previous school events. What do you do next?',
+                        prompt: 'Jamal is not suicidal but uses self-harm as a coping mechanism. School policy requires parental notification. What next?',
                         choices: [
-                            { text: 'Work with Jamal to develop a safety plan, explore alternative coping strategies, and collaboratively plan how you will supportively involve his parents — perhaps with you present to help explain and reduce their panic.',
-                                feedback: 'This is strengths-based, trauma-informed, collaborative practice that respects adolescent autonomy, maintains therapeutic trust, and fulfils your duty of care. You are positioning yourself as an ally and advocate, not an authority figure imposing consequences. Involving Jamal in the "how" of disclosure preserves his agency while addressing safety. Document your comprehensive risk assessment and plan thoroughly.',
+                            { text: 'Work with Jamal on a safety plan and collaboratively plan how to involve his parents with you present.',
+                                feedback: 'Strengths-based, trauma-informed practice that respects autonomy while fulfilling duty of care.',
                                 rating: 'good' },
-                            { text: 'Tell Jamal that because of school policy, you have no choice but to call his parents right now. Explain that your hands are tied.',
-                                feedback: 'Presenting yourself as powerless ("my hands are tied") abdicates professional responsibility and positions you as an agent of institutional control rather than a therapeutic ally. While policies exist, professional judgment and therapeutic skill matter in how they are implemented. Consult your supervisor before taking unilateral action.',
+                            { text: 'Tell Jamal your hands are tied and call his parents.',
+                                feedback: 'Presenting yourself as powerless abdicates professional responsibility.',
                                 rating: 'caution' },
-                            { text: 'Agree to maintain confidentiality and continue counselling Jamal without involving his parents, since he is not suicidal and the self-harm seems to be a coping strategy.',
-                                feedback: 'While this preserves Jamal\'s trust in the short term, it may breach your duty of care, school policy, and professional accountability obligations. It also places the entire burden of Jamal\'s safety on you alone. Social work is not practised in isolation — consultation, supervision, and (where appropriate) parental involvement are part of ethical, sustainable practice.',
+                            { text: 'Agree to maintain confidentiality since he is not suicidal.',
+                                feedback: 'May breach duty of care, policy, and professional accountability.',
                                 rating: 'poor' }
                         ]
                     }
                 ],
-                reflection: `<h3>Key Learning Points</h3>
-        <ul>
-          <li>Self-harm disclosure requires a <strong>nuanced, individualised risk assessment</strong>. Critically distinguish between self-harm with and without suicidal intent — they have different functions and require different responses.</li>
-          <li><strong>Honesty about the limits of confidentiality</strong>, discussed from the very first session, builds trust rather than undermining it. Clients can handle the truth if delivered with care.</li>
-          <li>Wherever possible, <strong>involve the young person</strong> in decisions about who is told, how, and when. This preserves agency and reduces the trauma of disclosure.</li>
-          <li><strong>Professional judgment</strong> matters. Policies guide practice but should not replace thoughtful, context-sensitive, client-centred decision-making.</li>
-          <li>Always <strong>seek supervision</strong> when navigating grey areas in mandatory reporting, confidentiality, and adolescent self-harm.</li>
-        </ul>`
+                reflection: `<h3>Key Learning Points</h3><ul><li>Distinguish between self-harm with and without suicidal intent — different functions, different responses.</li><li>Honesty about confidentiality limits builds trust, not undermines it.</li><li>Involve the young person in decisions about who is told, how, and when.</li></ul>`
             },
             {
                 id: 'cs4',
                 title: 'Housing First: Tenant at Risk of Eviction',
                 category: 'Housing & Homelessness',
-                summary: 'A client housed through Housing First faces eviction due to behaviours linked to unmanaged schizophrenia. How do you advocate for him while respecting his autonomy?',
-                intro: `<p><strong>Scenario:</strong> Mark (42) has been housed for 8 months through a Housing First program after 6 years of chronic homelessness. He has a diagnosis of schizophrenia. Recently, Mark stopped taking his medication (the side effects made him feel "like a zombie"). Neighbours have complained about loud music at night, shouting at voices, and Mark leaving belongings in common areas. The housing provider — not a Housing First specialist service but a mainstream community housing organisation — has issued a final warning and is initiating eviction proceedings.</p>
-        <p>Housing First is built on the principle that housing is a basic human right, not a reward for compliance or "treatment readiness." However, the tenancy agreement requires behaviour that does not "unreasonably disrupt" other tenants.</p>
-        <p><strong>What is your first step?</strong></p>`,
+                summary: 'A client housed through Housing First faces eviction due to behaviours linked to unmanaged schizophrenia.',
+                intro: `<p><strong>Scenario:</strong> Mark (42), housed for 8 months through Housing First after 6 years homeless, faces eviction. He stopped medication due to unbearable side effects. Neighbours have complained.</p><p><strong>What is your first step?</strong></p>`,
                 stages: [
                     {
                         id: 's1',
                         prompt: 'Your first step:',
                         choices: [
-                            { text: 'Meet with Mark first — without any agenda — to understand what is happening from his perspective: what changed, how he\'s feeling, what he needs.',
-                                feedback: 'This is the core of person-centred, recovery-oriented Housing First practice. Before any action, you need to understand Mark\'s experience, not just the complaints. What changed? Why did he stop medication (side effects are a real and valid concern)? How does he understand the situation? What does he want? Starting with Mark centres his agency and dignity.',
+                            { text: 'Meet with Mark first to understand his perspective.',
+                                feedback: 'Core of person-centred, recovery-oriented practice. Start with the client.',
                                 rating: 'good', next: 's2' },
-                            { text: 'Contact the housing provider immediately and advocate forcefully against the eviction, citing Housing First principles and Mark\'s rights.',
-                                feedback: 'Advocacy is essential, but acting before engaging Mark risks being disempowering (acting on him, not with him) and may miss critical information about what he actually needs and wants. Good advocacy is grounded in the client\'s perspective and preferences, not just the worker\'s analysis.',
+                            { text: 'Contact the housing provider immediately to advocate against eviction.',
+                                feedback: 'Advocacy is essential but acting before engaging the client risks being disempowering.',
                                 rating: 'caution', next: 's2' },
-                            { text: 'Arrange for an urgent mental health assessment to determine whether Mark needs to be hospitalised for medication stabilisation.',
-                                feedback: 'Jumping to involuntary hospitalisation is coercive and fundamentally contradicts Housing First and recovery principles unless Mark presents an immediate, serious risk to himself or others — which is not indicated in this scenario. The recovery model supports the right to make one\'s own treatment decisions, including refusing medication with intolerable side effects.',
+                            { text: 'Arrange urgent mental health assessment for possible hospitalisation.',
+                                feedback: 'Coercive and contradicts Housing First and recovery principles unless there is immediate serious risk.',
                                 rating: 'poor', next: 's2' }
                         ]
                     },
                     {
                         id: 's2',
-                        prompt: 'Mark tells you the medication side effects were unbearable ("I couldn\'t think, I couldn\'t feel, I wasn\'t me"). He is willing to see a psychiatrist to explore different medication options and agrees to a support plan, but the housing provider\'s eviction deadline is this Friday. What do you do?',
+                        prompt: 'Mark is willing to try different medication and agrees to a support plan, but the eviction deadline is Friday.',
                         choices: [
-                            { text: 'Negotiate urgently with the housing provider for an extension based on Mark actively engaging with supports. Offer to facilitate a meeting or mediation between Mark (if he wants it) and the concerned neighbours to address the relational aspects.',
-                                feedback: 'This is comprehensive, multi-level advocacy grounded in Housing First principles. You are addressing the immediate crisis (eviction deadline), the underlying issue (medication and side effect management), the relational context (community/neighbour relationships), and the systemic issue (the housing provider\'s understanding of mental health), all while keeping Mark at the centre. Document the plan, communicate proactively, and follow up.',
+                            { text: 'Negotiate urgently with the housing provider for an extension and offer to facilitate mediation with neighbours.',
+                                feedback: 'Comprehensive, multi-level advocacy grounded in Housing First principles.',
                                 rating: 'good' },
-                            { text: 'Tell Mark that the eviction is a natural consequence of not complying with his tenancy agreement and his medication. Perhaps this will motivate him to stay on treatment next time.',
-                                feedback: 'This punitive, compliance-based approach fundamentally contradicts everything Housing First, recovery-oriented practice, and trauma-informed care stand for. It ignores the reality of medication side effects, pathologises Mark\'s legitimate concerns about his treatment, and may reinforce the very experiences of systemic rejection and punishment that contributed to his homelessness. This is not social work.',
+                            { text: 'Tell Mark eviction is a natural consequence of non-compliance.',
+                                feedback: 'Punitive, contradicts Housing First, recovery, and trauma-informed care.',
                                 rating: 'poor' },
-                            { text: 'Focus exclusively on getting Mark to the psychiatrist this week and hope the housing provider doesn\'t proceed with the eviction.',
-                                feedback: 'While the psychiatric appointment is important, hoping the housing provider waits is not a strategy. Housing providers operate on their own timelines and procedures. Proactive, urgent advocacy — phone calls, emails, case conferences, clear documentation of Mark\'s engagement with supports — is needed alongside the clinical intervention. Social workers must actively broker between systems that don\'t naturally communicate.',
+                            { text: 'Focus only on getting Mark to the psychiatrist and hope the eviction doesn\'t proceed.',
+                                feedback: 'Hoping is not a strategy. Proactive advocacy is needed alongside clinical intervention.',
                                 rating: 'caution' }
                         ]
                     }
                 ],
-                reflection: `<h3>Key Learning Points</h3>
-        <ul>
-          <li><strong>Housing First</strong> means housing is a fundamental human right, not a reward for compliance. But sustaining tenancies for people with complex needs requires active, wraparound, long-term support — not "set and forget."</li>
-          <li>The <strong>Recovery Model</strong> supports self-determination in all treatment decisions, including the right to refuse medication with intolerable side effects. Recovery does not mean compliance.</li>
-          <li><strong>Dignity of risk</strong> means supporting client choices even when there are potential negative consequences. Our role is to help manage risk, not eliminate all risk through control.</li>
-          <li>Social workers often must <strong>actively broker and translate between systems</strong> (housing, mental health, community) that have different languages, priorities, and timelines.</li>
-          <li>Advocacy is not a one-off action — it is an ongoing practice of using professional power and privilege to challenge systems on behalf of and alongside clients.</li>
-        </ul>`
+                reflection: `<h3>Key Learning Points</h3><ul><li>Housing First means housing is a right, not a reward. Sustaining tenancies requires active, wraparound support.</li><li>The Recovery Model supports the right to refuse medication with intolerable side effects.</li><li>Social workers must actively broker between systems that don\'t naturally communicate.</li></ul>`
             }
         ];
 
@@ -1466,76 +1273,41 @@
         //  DATA: DICTIONARY
         // ──────────────────────────────────────────────
         const dictionaryTerms = [
-            { term: 'Advocacy',
-                def: 'The act of speaking, writing, or acting on behalf of or alongside a client, group, or community to promote their rights, access to services, and social justice. A core social work function recognised by the AASW. Can occur at individual (case), group, and systemic/policy levels.' },
-            { term: 'Anti-Oppressive Practice (AOP)',
-                def: 'An approach that actively identifies and challenges power imbalances and structural oppression — including racism, sexism, ableism, classism, heterosexism, and colonialism — in all aspects of social work, from interpersonal interactions to organisational policies and societal structures.' },
-            { term: 'Attachment Theory',
-                def: 'A psychological and developmental framework (Bowlby, Ainsworth) explaining how early caregiver relationships create internal working models that shape lifelong patterns of relating, emotional regulation, coping, and expectations of others. Central to understanding client relationship patterns.' },
-            { term: 'Burnout',
-                def: 'A state of physical, emotional, and mental exhaustion caused by prolonged, unmanaged workplace stress. Characterised by emotional depletion, cynicism or detachment from clients, and reduced sense of professional efficacy. Distinct from (but related to) compassion fatigue and vicarious trauma.' },
-            { term: 'Case Management',
-                def: 'A collaborative, coordinated process of assessment, planning, facilitation, care coordination, monitoring, evaluation, and advocacy to meet an individual\'s holistic needs through communication, resource mobilisation, and service integration.' },
-            { term: 'Client Self-Determination',
-                def: 'The ethical principle, central to social work, that clients have the right to make their own informed decisions about their lives, goals, and treatment — even when those decisions differ from what the practitioner would choose or recommend. Limited primarily by risk of serious harm to self or others.' },
-            { term: 'Compassion Fatigue',
-                def: 'The emotional, physical, and spiritual depletion that results from the cumulative, empathic demands of caring for others who are suffering. Sometimes called "the cost of caring." Related to but distinct from burnout and vicarious trauma.' },
-            { term: 'Critical Reflection',
-                def: 'A deliberate, ongoing process of examining one\'s own assumptions, values, biases, emotional responses, power, and practice — not just to improve technique but to challenge taken-for-granted ways of thinking and acting, and to ensure practice is ethical, anti-oppressive, and client-centred.' },
-            { term: 'Cultural Humility',
-                def: 'A lifelong commitment to self-evaluation, self-critique, and learning regarding one\'s own cultural positioning and biases. Involves addressing power imbalances, developing mutually respectful partnerships, and recognising that the client is the expert on their cultural experience — the practitioner never "arrives" at full competence.' },
-            { term: 'Cultural Safety',
-                def: 'An environment, service, or interaction that is spiritually, socially, emotionally, and physically safe for a person — where there is no assault, challenge, or denial of their identity, culture, or experience. Critically, cultural safety is defined and determined by the person receiving the service, not the provider.' },
-            { term: 'Dadirri',
-                def: 'An ancient Aboriginal practice of deep, contemplative, respectful listening — to Country, to community, to each other, and to the quiet stillness within. Shared by Dr Miriam-Rose Ungunmerr-Baumann (Ngangikurungkurr people), Dadirri is a spiritual practice of "tuning in" with patience and presence.' },
-            { term: 'Decolonisation',
-                def: 'The active, ongoing process of identifying and dismantling colonial structures, ideologies, policies, and practices that continue to oppress, dispossess, and marginalise Indigenous peoples while privileging Western knowledge, values, and systems. In social work, this includes acknowledging the profession\'s historical complicity in colonial projects.' },
-            { term: 'Discourse',
-                def: 'A system of language, knowledge, assumptions, and institutional practices that shapes how a topic is understood, discussed, and acted upon. Discourses produce what counts as "truth," "normal," "healthy," and "deviant" — and can either empower or marginalise. A key concept from Foucault and poststructuralism.' },
-            { term: 'Dual Relationship',
-                def: 'A situation where a social worker has a professional relationship with a client and simultaneously another form of relationship (social, familial, business, community, etc.). Must be carefully identified, assessed, and ethically managed to prevent harm, exploitation, or conflicts of interest.' },
-            { term: 'Duty of Care',
-                def: 'A legal obligation to take reasonable care to avoid acts or omissions that could foreseeably cause harm to another person. In social work, this includes acting in the best interests of clients and the community, maintaining professional standards, and intervening when risk of significant harm is identified.' },
-            { term: 'Ecological Systems Theory',
-                def: 'Bronfenbrenner\'s foundational framework describing how individuals develop within interconnected, nested environmental systems: microsystem (immediate), mesosystem (connections), exosystem (indirect), macrosystem (cultural/policy), and chronosystem (time/history).' },
-            { term: 'Empathy',
-                def: 'The capacity to understand, connect with, and share in the emotional experience of another person — while maintaining sufficient self-differentiation. In social work, distinguished from sympathy by a deeper cognitive and affective engagement that involves perspective-taking without becoming overwhelmed or losing boundaries.' },
-            { term: 'Empowerment',
-                def: 'The process of increasing personal, interpersonal, and political power and capacity so that individuals, groups, and communities can gain greater control over their lives, circumstances, and environments. Empowerment is not something done to someone — it is a process people engage in, supported by respectful practitioners.' },
-            { term: 'Housing First',
-                def: 'An evidence-based, rights-based approach that provides immediate, permanent, independent housing without requiring "readiness," treatment compliance, sobriety, or other preconditions. Based on the principle that housing is a fundamental human right and the necessary foundation for addressing other life challenges.' },
-            { term: 'Intersectionality',
-                def: 'A framework (Crenshaw) for understanding how multiple dimensions of identity and systems of oppression — race, gender, class, sexuality, ability, and more — intersect and interact to create unique, compounding experiences of discrimination, privilege, and marginalisation that cannot be understood by looking at any single axis alone.' },
-            { term: 'Mandatory Reporting',
-                def: 'The legal requirement for certain professionals, including social workers, to report suspected child abuse or neglect to statutory child protection authorities. Reporting thresholds, processes, and protections vary significantly across Australian states and territories.' },
-            { term: 'Motivational Interviewing (MI)',
-                def: 'A collaborative, person-centred, goal-oriented communication style that strengthens a person\'s own intrinsic motivation and commitment to change by exploring and gently resolving ambivalence. Core skills include Open questions, Affirmations, Reflective listening, and Summarising (OARS).' },
-            { term: 'Narrative Therapy',
-                def: 'A respectful, non-pathologising approach (White & Epston) that understands people as separate from their problems. Uses externalisation ("the problem is the problem"), re-authoring conversations, and outsider-witness practices to help people develop richer, more preferred identity stories.' },
-            { term: 'Person-in-Environment (PIE)',
-                def: 'The foundational, defining perspective of social work that individuals must be understood — and helped — within the full, dynamic context of their social, economic, political, cultural, and physical environments. Distinguishes social work from purely intrapsychic approaches.' },
-            { term: 'Poststructuralism',
-                def: 'A critical theoretical approach (Foucault, Derrida) examining how language and discourse do not merely describe reality but actively produce it. Analyses how power operates through knowledge systems, institutions, and "regimes of truth" to define normality, deviance, and identity.' },
-            { term: 'Queer Theory',
-                def: 'A critical framework that challenges fixed, binary, and "natural" categories of gender and sexuality. Views identities as fluid, performative, and socially constructed. Examines how heteronormativity and cisnormativity structure social institutions, policies, and everyday life.' },
-            { term: 'Recovery Model (Mental Health)',
-                def: 'A holistic, person-centred, strengths-based approach to mental health that emerged from the consumer/survivor movement. Recovery is understood not as "cure" or absence of symptoms but as living a meaningful, hopeful, contributing life as defined by the person themselves — with or without ongoing symptoms.' },
-            { term: 'Reflective Practice',
-                def: 'The ongoing, deliberate practice of critically examining one\'s own thoughts, feelings, values, assumptions, reactions, and decisions in professional practice. Aims to enhance self-awareness, improve outcomes, ensure accountability, and prevent uncritical or oppressive practice.' },
-            { term: 'Self-Care',
-                def: 'Deliberate, ongoing activities and practices that social workers engage in to maintain, protect, and restore their physical, emotional, psychological, and spiritual wellbeing. The AASW Code of Ethics (2020) explicitly recognises self-care as both a professional and ethical obligation, not a personal indulgence.' },
-            { term: 'Social Justice',
-                def: 'The fundamental value and commitment that all people deserve equal economic, political, social, and cultural rights, opportunities, access, and dignity. In social work, social justice demands not just fair distribution of resources but the challenging of systems that create and maintain inequality and oppression.' },
-            { term: 'Social Model of Disability',
-                def: 'The framework, developed by the disability rights movement, that fundamentally distinguishes between impairment (biological or functional difference) and disability (socially created exclusion, barriers, and discrimination). Demands that society change to become accessible and inclusive, rather than disabled people change to fit an ableist world.' },
-            { term: 'Strengths-Based Approach',
-                def: 'An approach (Saleebey) that focuses on identifying, honouring, and mobilising clients\' existing strengths, resources, capabilities, resilience, wisdom, and social networks — rather than focusing primarily on deficits, problems, or pathology. The client is the expert on their life; the worker is a collaborator.' },
-            { term: 'Trauma-Informed Practice',
-                def: 'A framework that recognises the widespread prevalence and profound impact of trauma on individuals, families, communities, and systems. Integrates this understanding into all aspects of service design and delivery to promote safety, build trust, support choice, and actively avoid re-traumatisation.' },
-            { term: 'Unconditional Positive Regard',
-                def: 'Carl Rogers\' core therapeutic concept: accepting, prizing, and valuing the client as a whole person — without conditions, judgment, or evaluation. A foundational condition for effective, safe therapeutic relationships. Does not mean approving of all behaviour, but accepting the person.' },
-            { term: 'Vicarious Trauma',
-                def: 'The cumulative, transformative psychological effect on practitioners of empathically engaging with clients\' traumatic experiences over time. Can result in shifts in worldview, sense of safety, trust, and meaning. Distinguished from burnout (workplace stress) and compassion fatigue (emotional depletion). Requires organisational as well as individual responses.' }
+            { term: 'Advocacy', def: 'The act of speaking, writing, or acting on behalf of or alongside a client, group, or community to promote their rights, access to services, and social justice.' },
+            { term: 'Anti-Oppressive Practice (AOP)', def: 'An approach that actively identifies and challenges power imbalances and structural oppression in all aspects of social work.' },
+            { term: 'Attachment Theory', def: 'A framework explaining how early caregiver relationships create internal working models that shape lifelong patterns of relating.' },
+            { term: 'Burnout', def: 'A state of physical, emotional, and mental exhaustion caused by prolonged, unmanaged workplace stress.' },
+            { term: 'Case Management', def: 'A collaborative process of assessment, planning, facilitation, and advocacy to meet an individual\'s holistic needs.' },
+            { term: 'Client Self-Determination', def: 'The ethical principle that clients have the right to make their own informed decisions about their lives.' },
+            { term: 'Compassion Fatigue', def: 'The emotional, physical, and spiritual depletion from cumulative empathic demands of caring for suffering others.' },
+            { term: 'Critical Reflection', def: 'A deliberate process of examining one\'s own assumptions, values, biases, power, and practice.' },
+            { term: 'Cultural Humility', def: 'A lifelong commitment to self-evaluation regarding one\'s own cultural positioning, recognising the client as expert on their cultural experience.' },
+            { term: 'Cultural Safety', def: 'An environment where there is no assault, challenge, or denial of a person\'s identity — defined by the service recipient, not provider.' },
+            { term: 'Dadirri', def: 'An ancient Aboriginal practice of deep, contemplative, respectful listening to Country, community, and stillness within.' },
+            { term: 'Decolonisation', def: 'The active process of identifying and dismantling colonial structures, ideologies, and practices in social work.' },
+            { term: 'Discourse', def: 'A system of language and practices that shapes how topics are understood — producing what counts as "truth" and "normal."' },
+            { term: 'Dual Relationship', def: 'When a social worker has a professional relationship and simultaneously another form of relationship with a client.' },
+            { term: 'Duty of Care', def: 'A legal obligation to take reasonable care to avoid acts or omissions that could foreseeably cause harm.' },
+            { term: 'Ecological Systems Theory', def: 'Bronfenbrenner\'s framework of nested environmental systems (micro, meso, exo, macro, chrono) shaping development.' },
+            { term: 'Empathy', def: 'The capacity to understand and share in another\'s emotional experience while maintaining self-differentiation.' },
+            { term: 'Empowerment', def: 'The process of increasing power so individuals, groups, and communities gain control over their lives and environments.' },
+            { term: 'Housing First', def: 'An evidence-based approach providing immediate, permanent housing without requiring "readiness" or treatment compliance.' },
+            { term: 'Intersectionality', def: 'A framework for understanding how multiple identity dimensions intersect to create unique experiences of oppression and privilege.' },
+            { term: 'Mandatory Reporting', def: 'The legal requirement for professionals to report suspected child abuse or neglect to statutory authorities.' },
+            { term: 'Motivational Interviewing (MI)', def: 'A collaborative communication style strengthening a person\'s own motivation for change by exploring ambivalence.' },
+            { term: 'Narrative Therapy', def: 'An approach that externalises problems ("the problem is the problem") and develops preferred identity stories.' },
+            { term: 'Person-in-Environment (PIE)', def: 'The foundational social work perspective that individuals must be understood within their full environmental context.' },
+            { term: 'Poststructuralism', def: 'A critical approach examining how language and discourse produce reality and how power operates through knowledge systems.' },
+            { term: 'Queer Theory', def: 'A framework challenging fixed, binary categories of gender and sexuality, viewing identities as fluid and performative.' },
+            { term: 'Recovery Model (Mental Health)', def: 'A person-centred approach where recovery is living a meaningful life as defined by the person — not "cure."' },
+            { term: 'Reflective Practice', def: 'The ongoing practice of critically examining one\'s own thoughts, feelings, assumptions, and decisions in practice.' },
+            { term: 'Self-Care', def: 'Deliberate activities to maintain physical, emotional, psychological, and spiritual wellbeing — a professional obligation.' },
+            { term: 'Social Justice', def: 'The commitment that all people deserve equal rights, opportunities, access, and dignity.' },
+            { term: 'Social Model of Disability', def: 'The framework distinguishing impairment from disability (socially created barriers and exclusion).' },
+            { term: 'Strengths-Based Approach', def: 'Focusing on clients\' existing strengths, resources, and resilience rather than deficits or pathology.' },
+            { term: 'Trauma-Informed Practice', def: 'A framework recognising widespread trauma prevalence and integrating this understanding into all service aspects.' },
+            { term: 'Unconditional Positive Regard', def: 'Carl Rogers\' concept of accepting and valuing the client without conditions or judgment.' },
+            { term: 'Vicarious Trauma', def: 'The cumulative transformative effect on practitioners of empathically engaging with clients\' trauma over time.' }
         ].sort((a, b) => a.term.localeCompare(b.term));
 
         // ──────────────────────────────────────────────
@@ -1544,47 +1316,47 @@
         const encyclopediaEntries = [
             {
                 title: 'Aboriginal and Torres Strait Islander Child Placement Principle (ATSICPP)',
-                content: '<p>A nationally agreed framework designed to enhance the safety, wellbeing, and cultural connection of Aboriginal and Torres Strait Islander children and young people in the child protection system. Endorsed by all Australian governments, its five core, interlocking elements are:</p><p><strong>Prevention:</strong> Supporting families and communities to care safely for their children and prevent entry into statutory systems.</p><p><strong>Partnership:</strong> Genuine, respectful partnership with Aboriginal and Torres Strait Islander community-controlled organisations, Elders, and communities in all decisions.</p><p><strong>Placement:</strong> If a child cannot remain safely with parents, placement hierarchy prioritises family, kin, Aboriginal community, and — only as a last resort — non-Indigenous carers who can maintain cultural connection.</p><p><strong>Participation:</strong> Meaningful participation of children, families, and communities in all decisions affecting them.</p><p><strong>Connection:</strong> Active, supported maintenance of connection to family, community, culture, Country, and identity throughout any period in care.</p><p>The ATSICPP must be understood in the context of the ongoing trauma of the Stolen Generations and the commitment to self-determination articulated in the National Agreement on Closing the Gap.</p>'
+                content: '<p>A nationally agreed framework with five elements: Prevention, Partnership, Placement, Participation, Connection. Must be understood in the context of the Stolen Generations and commitment to self-determination.</p>'
             },
             {
                 title: 'Australian Association of Social Workers (AASW)',
-                content: '<p>The professional body representing social workers in Australia, established in 1946. The AASW sets and maintains professional standards through:</p><ul><li><strong>Accreditation</strong> of Bachelor of Social Work (BSW) and Master of Social Work (Qualifying) programs at Australian universities</li><li>The <strong>AASW Code of Ethics (2020)</strong>, the foundational ethical document for Australian social workers</li><li><strong>Practice Standards</strong> defining competent, ethical practice across different fields and career stages</li><li>Management of the <strong>Accredited Mental Health Social Worker (AMHSW)</strong> credential, recognised by Medicare Australia</li><li><strong>Continuing Professional Development (CPD)</strong> requirements for ongoing membership</li><li><strong>Advocacy</strong> for social policy that advances social justice, human rights, and the profession</li></ul><p>Membership requires completion of an AASW-accredited degree, adherence to the Code of Ethics and Practice Standards, and ongoing CPD.</p>'
+                content: '<p>The professional body representing Australian social workers since 1946. Sets standards through accreditation, the Code of Ethics, Practice Standards, and the AMHSW credential.</p>'
             },
             {
                 title: 'AASW Code of Ethics (2020)',
-                content: '<p>The foundational ethical document guiding all Australian social work practice. Its three core, interrelated values are:</p><p><strong>1. Respect for Persons:</strong> Including the inherent dignity and worth of every person, self-determination, privacy and confidentiality, and culturally respectful and responsive practice.</p><p><strong>2. Social Justice:</strong> Including challenging injustice, discrimination, and oppression; advocating for equitable access to resources, opportunities, and services; and promoting social inclusion and human rights.</p><p><strong>3. Professional Integrity:</strong> Including honesty, reliability, accountability, and transparency; maintaining professional boundaries; engaging in ongoing professional development and critical reflection; and — importantly — recognising self-care as an ethical obligation.</p><p>The Code provides specific practice guidance on: informed consent, confidentiality and its limits, conflicts of interest and dual relationships, professional boundaries, responsibilities in rural and remote practice, use of technology and social media, and ethical decision-making processes.</p>'
+                content: '<p>The foundational ethical document with three core values: Respect for Persons, Social Justice, and Professional Integrity. Provides guidance on consent, confidentiality, boundaries, and self-care.</p>'
             },
             {
                 title: 'Child Protection in Australia',
-                content: '<p>Australia\'s child protection system is <strong>state and territory-based</strong>, meaning legislation, definitions of abuse and neglect, reporting thresholds, and intervention processes differ across the eight jurisdictions. Social workers are mandatory reporters in all states and territories.</p><p>The system operates across a continuum from: <strong>universal services</strong> (health, education, early childhood) → <strong>early intervention and family support</strong> → <strong>statutory child protection investigation and assessment</strong> → <strong>intensive family preservation</strong> → <strong>out-of-home care</strong> (kinship care, foster care, residential care) → <strong>permanent care</strong> and leaving care/aftercare support.</p><p>The <em>National Framework for Protecting Australia\'s Children 2021-2031</em> guides a public health approach emphasising early intervention, addressing the social determinants of child maltreatment, and the importance of the ATSICPP for Aboriginal and Torres Strait Islander children.</p>'
+                content: '<p>State and territory-based system. Social workers are mandatory reporters across all jurisdictions. The National Framework guides a public health approach emphasising early intervention.</p>'
             },
             {
                 title: 'Housing First Approach',
-                content: '<p>An evidence-based, rights-based approach to ending chronic homelessness that flips the traditional "staircase" or "treatment first" model. Developed by Pathways to Housing (New York, 1992) and now widely adopted internationally, including in Australia (e.g., Common Ground, Street to Home, Homes for Homes programs).</p><p><strong>Core Principles:</strong></p><ul><li><strong>Immediate, permanent housing:</strong> Housing is provided directly from streets or shelters without requiring "readiness," sobriety, treatment compliance, or other conditions.</li><li><strong>Consumer choice and self-determination:</strong> Clients choose where they want to live (within program constraints) and what supports they want.</li><li><strong>Recovery orientation:</strong> Based on the understanding that recovery is possible for everyone and housing is its foundation.</li><li><strong>Harm reduction:</strong> Meets people where they are without requiring abstinence.</li><li><strong>Individualised, wraparound supports:</strong> Assertive, long-term support for as long as needed, not time-limited.</li><li><strong>Social and community integration:</strong> Supporting meaningful participation in community life.</li></ul>'
+                content: '<p>Evidence-based approach providing immediate, permanent housing without preconditions. Core principles include consumer choice, recovery orientation, harm reduction, and wraparound supports.</p>'
             },
             {
                 title: 'MARAM (Multi-Agency Risk Assessment and Management Framework)',
-                content: '<p>Victoria\'s legislated, comprehensive framework for identifying, assessing, and managing family violence risk across universal, targeted, and specialist services. Established under the <em>Family Violence Protection Act 2008</em> (as amended) following the landmark Royal Commission into Family Violence (2016).</p><p><strong>Core Principles:</strong> Survivor-centred, trauma-informed practice; perpetrator accountability (keeping the focus on the person using violence, not the victim-survivor\'s behaviour); intersectional understanding of how family violence interacts with other forms of oppression and discrimination; information sharing for safety and risk management; and coordinated, collaborative, multi-agency responses that reduce the burden on victim-survivors.</p><p>While legislated in Victoria, MARAM has significantly influenced family violence policy, practice, and interagency collaboration nationally. All social workers should be familiar with their jurisdiction\'s equivalent framework.</p>'
+                content: '<p>Victoria\'s legislated framework for family violence risk assessment. Core principles: survivor-centred, perpetrator accountability, intersectional understanding, information sharing.</p>'
             },
             {
                 title: 'National Disability Insurance Scheme (NDIS)',
-                content: '<p>Australia\'s national scheme providing individualised funding, information, and support for people with permanent and significant disability, their families, and carers. Established by the <em>National Disability Insurance Scheme Act 2013</em>, the NDIS represents a fundamental shift from block-funded, provider-driven services to portable, person-centred, consumer-directed supports.</p><p><strong>Key Principles:</strong> Choice and control (participants choose their supports and providers), individualised funding based on goals and "reasonable and necessary" supports, community inclusion and economic participation, insurance approach (investing early to reduce long-term costs and improve outcomes).</p><p>Social workers play diverse roles within the NDIS ecosystem: as NDIS planners, Local Area Coordinators (LACs), support coordinators, allied health providers, and advocates — applying strengths-based, person-centred, and rights-based approaches to support participants in identifying goals, navigating the system, and accessing appropriate supports.</p>'
+                content: '<p>Australia\'s individualised funding scheme for people with permanent disability. Key principles: choice and control, individualised funding, community inclusion.</p>'
             },
             {
                 title: 'Recovery-Oriented Mental Health Practice',
-                content: '<p>A holistic, person-centred, strengths-based approach to mental health that emerged from the expertise and advocacy of the mental health consumer/survivor movement. In Australia, the <em>National Framework for Recovery-Oriented Mental Health Services</em> (2013) guides policy and practice across all mental health services.</p><p><strong>Critical Understanding:</strong> Recovery does not mean "cure" or the absence of symptoms. Rather, recovery is a deeply personal, unique, and self-defined process of living a meaningful, hopeful, satisfying, and contributing life — with or without ongoing mental health challenges.</p><p><strong>Key Practice Domains:</strong> Promoting a culture and language of hope, supporting personal recovery goals (not just clinical goals), prioritising self-determination and informed choice, fostering social inclusion, citizenship, and valued social roles, using peer support and lived experience expertise, and recognising that services themselves must be trauma-informed, culturally safe, and actively address stigma and discrimination.</p>'
+                content: '<p>Recovery does not mean "cure" but living a meaningful, hopeful, contributing life as defined by the person — with or without symptoms.</p>'
             },
             {
                 title: 'Social Work Education in Australia',
-                content: '<p>Social work education in Australia is regulated by the AASW, which accredits Bachelor of Social Work (BSW — typically 4 years) and Master of Social Work (Qualifying) (MSW — typically 2 years for graduates of other disciplines) programs at Australian universities.</p><p><strong>AASW-accredited curricula must address:</strong> social work theory and practice methods, human behaviour and the social environment, social policy and law, research and evaluation, ethics and professional practice, cross-cultural and Indigenous practice, and — critically — field education.</p><p><strong>Field Education:</strong> A minimum of 1,000 hours of supervised professional placement across at least two distinct practice settings, considered the signature pedagogy and heart of social work education.</p><p>Programs increasingly incorporate: simulation-based and experiential learning, Indigenous knowledges and perspectives (including content developed and delivered by Aboriginal and Torres Strait Islander educators), trauma-informed content across the curriculum, and digital and technology-enabled practice.</p>'
+                content: '<p>AASW-accredited BSW (4 years) and MSW (2 years) programs require 1,000 hours of field education across at least two settings.</p>'
             },
             {
                 title: 'Stolen Generations',
-                content: '<p>The term refers to the many thousands of Aboriginal and Torres Strait Islander children who were forcibly and systematically removed from their families, communities, and Countries by Australian federal and state governments, church missions, and welfare bodies from the late 1800s through to the 1970s (and in some cases beyond).</p><p>The landmark <em>Bringing Them Home</em> Report (1997), produced by the National Inquiry into the Separation of Aboriginal and Torres Strait Islander Children from Their Families, documented the devastating and ongoing impacts: profound and compounded loss of family, culture, language, identity, and Country, and the intergenerational transmission of trauma that continues to affect Aboriginal and Torres Strait Islander families, communities, and individuals today.</p><p><strong>Crucially for social work:</strong> Social workers were directly involved in and complicit with these removal practices. Contemporary social work practice with Aboriginal and Torres Strait Islander peoples must acknowledge this history honestly, practice cultural safety and humility, support self-determination and community control, and actively engage in decolonising the profession.</p>'
+                content: '<p>The systematic removal of Aboriginal children from families. Social workers were complicit. Contemporary practice must acknowledge this history and practise cultural safety.</p>'
             },
             {
                 title: 'Supervision in Social Work',
-                content: '<p>Professional supervision is widely recognised as a cornerstone of safe, ethical, effective, and sustainable social work practice. It serves three interconnected functions:</p><p><strong>1. Administrative / Accountability:</strong> Ensuring practice meets organisational, legal, ethical, and professional standards; managing workload and risk; providing accountability.</p><p><strong>2. Educational / Developmental:</strong> Supporting the ongoing development of knowledge, skills, critical thinking, and professional competence; translating theory and evidence into practice.</p><p><strong>3. Supportive / Restorative:</strong> Providing emotional support; processing the impact of the work (including vicarious trauma); preventing burnout and compassion fatigue; sustaining the practitioner.</p><p>The AASW recommends regular, ongoing supervision for all social workers. <strong>Reflective supervision</strong>, where practitioners critically examine their practice, assumptions, emotional responses, and use of self, is especially valued. <strong>Cultural supervision</strong> (with an Aboriginal or Torres Strait Islander supervisor) is strongly recommended when working with First Nations clients and communities.</p>'
+                content: '<p>Three functions: Administrative/Accountability, Educational/Developmental, Supportive/Restorative. AASW recommends regular, ongoing supervision for all social workers.</p>'
             }
         ];
 
@@ -1595,25 +1367,17 @@
             {
                 title: 'Cultural Safety: From Competence to Humility',
                 date: '2025',
-                content: `<p>Cultural safety represents a fundamental paradigm shift from earlier approaches to cross-cultural practice. Developed by Māori nurses in Aotearoa New Zealand and adopted across Australian health and community services, cultural safety moves the focus from learning about "other" cultures toward critically examining one's own cultural positioning, power, and the safety of the service environment.</p>
-        <p>Unlike cultural competence frameworks — which can risk implying that culture is a technical checklist to be "mastered" — cultural safety centres the experience of the service user: "Does this person feel safe, respected, and heard in this space? Is their identity affirmed or assaulted?" The answer can only be given by the person receiving the service.</p>
-        <p>For non-Indigenous social workers, cultural safety demands honest, ongoing engagement with the history and ongoing impacts of colonisation, systemic racism, and the profession's own history. It requires a shift from "What do I need to learn about them?" to "What do I need to unlearn about myself, my profession, and my society?" It is a practice of cultural humility — a lifelong commitment to critical self-reflection, power-sharing, and advocacy for structural change.</p>`
+                content: '<p>Cultural safety shifts the focus from learning about "other" cultures to critically examining one\'s own cultural positioning and power. It asks: "Does this person feel safe, respected, and heard in this space?" — a question only the service recipient can answer.</p>'
             },
             {
                 title: 'Self-Care as Ethical Obligation: Beyond Bubble Baths',
                 date: '2025',
-                content: `<p>The AASW Code of Ethics (2020) explicitly recognises self-care as a professional and ethical obligation — not a luxury, indulgence, or sign of weakness. The logic is clear: social workers who are depleted, burnt out, or experiencing unmanaged vicarious trauma cannot provide safe, effective, ethical care to the people who rely on them.</p>
-        <p>Yet self-care is frequently framed — and resourced — as an individual responsibility. Social workers are encouraged to do more yoga, practise mindfulness, journal, take baths. While these individual strategies have value, they are insufficient and can become another source of guilt when they don't "work."</p>
-        <p>Genuine self-care in social work requires a dual approach: individual strategies that genuinely nourish and restore, AND organisational and structural conditions that make sustainable practice possible. This includes manageable caseloads, quality supervision (not just administrative oversight), a workplace culture that normalises help-seeking and vulnerability, access to counselling and peer support, and leadership that genuinely prioritises staff wellbeing alongside client outcomes.</p>
-        <p>Self-care is not about coping better with unsustainable conditions. It's about creating conditions in which social workers — and therefore their clients — can thrive.</p>`
+                content: '<p>The AASW Code of Ethics (2020) recognises self-care as a professional obligation. Genuine self-care requires both individual strategies AND organisational conditions that make sustainable practice possible.</p>'
             },
             {
                 title: 'Narrative Therapy: "The Person is Not the Problem"',
                 date: '2025',
-                content: `<p>Developed by Michael White and David Epston in Australia and New Zealand, narrative therapy has deep roots in social work and profound alignment with its values of respect, dignity, and client expertise.</p>
-        <p>At its heart is a simple but radical idea: "The person is not the problem; the problem is the problem." Through the practice of externalisation, the problem is separated from the person's identity. Instead of "I am depressed" (depression as identity), the language becomes "Depression has been influencing my life" (depression as an external force the person has a relationship with). This shift opens space for agency, resistance, and alternative stories.</p>
-        <p>Key narrative practices include: exploring unique outcomes (times when the problem's influence was less or absent — evidence of competence and resistance), re-authoring conversations that thicken preferred identity stories, and outsider-witness practices where others bear witness to preferred stories.</p>
-        <p>Narrative therapy has proven particularly resonant and effective when working with Aboriginal and Torres Strait Islander communities (aligning with storytelling traditions and an understanding of problems as external forces), survivors of trauma and violence, and anyone who has internalised negative, pathologising identity conclusions from diagnosis, discrimination, or life experience.</p>`
+                content: '<p>Narrative therapy externalises problems, opening space for agency and preferred stories. It aligns deeply with social work values and has proven effective with Aboriginal communities and trauma survivors.</p>'
             }
         ];
 
@@ -1629,63 +1393,83 @@
         //  NAVIGATION
         // ──────────────────────────────────────────────
         function navigate(sectionId) {
-            currentSection = sectionId;
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
             
-            // Remove active class from all nav buttons
-            document.querySelectorAll('nav button').forEach(b => {
-                b.classList.remove('active');
-            });
+            // Show the target section
+            const targetSection = document.getElementById(sectionId + '-section');
+            if (targetSection) {
+                targetSection.classList.add('active');
+                
+                // Only render if empty (first time) or if it's a dynamic section
+                if (targetSection.innerHTML.trim() === '' || 
+                    ['dictionary', 'encyclopedia', 'selfcare'].includes(sectionId)) {
+                    renderSection(sectionId, targetSection);
+                }
+                
+                // If it hasn't been rendered yet, render it
+                if (targetSection.innerHTML.trim() === '') {
+                    renderSection(sectionId, targetSection);
+                }
+            }
             
-            // Add active class to the clicked button
+            // Update navigation buttons
+            document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
             const btn = document.querySelector(`[data-nav="${sectionId}"]`);
             if (btn) {
                 btn.classList.add('active');
+                // Scroll active button into view on mobile
+                if (window.innerWidth < 768) {
+                    setTimeout(() => btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' }), 100);
+                }
             }
             
-            renderSection(sectionId);
+            currentSection = sectionId;
             window.scrollTo({ top: 0, behavior: 'smooth' });
-            
-            // For mobile: scroll the active button into view in the nav
-            if (btn && window.innerWidth < 768) {
-                setTimeout(() => {
-                    btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
-                }, 100);
-            }
         }
 
-        function renderSection(id) {
-            const main = document.getElementById('mainContent');
-            main.className = 'section active';
-            main.id = id + '-section';
+        function renderSection(id, element) {
+            // Ensure element exists
+            if (!element) {
+                element = document.getElementById(id + '-section');
+            }
+            if (!element) return;
+            
+            // Clear any previous content
+            element.innerHTML = '';
+            
+            // Add section class
+            element.className = 'section active';
+            
             switch (id) {
-                case 'home': renderHome(main); break;
-                case 'cases': renderCases(main); break;
-                case 'theories': renderTheories(main); break;
-                case 'theoryOfDay': renderTheoryOfDay(main); break;
-                case 'blog': renderBlog(main); break;
-                case 'encyclopedia': renderEncyclopedia(main); break;
-                case 'dictionary': renderDictionary(main); break;
-                case 'selfcare': renderSelfCare(main); break;
+                case 'home': renderHome(element); break;
+                case 'cases': renderCases(element); break;
+                case 'theories': renderTheories(element); break;
+                case 'theoryOfDay': renderTheoryOfDay(element); break;
+                case 'blog': renderBlog(element); break;
+                case 'encyclopedia': renderEncyclopedia(element); break;
+                case 'dictionary': renderDictionary(element); break;
+                case 'selfcare': renderSelfCare(element); break;
             }
         }
 
         // ── HOME ──
-        function renderHome(main) {
+        function renderHome(el) {
             const today = new Date();
             const theory = allTheories[today.getDate() % allTheories.length];
-            main.innerHTML = `
+            el.innerHTML = `
         <h1>🌿 Social Work Interactive Hub</h1>
         <p style="font-size:var(--text-lg); color:var(--muted);">Your comprehensive learning resource for social work theories, ethical dilemmas, interactive case studies, and self-care — built by a BSW student, for social work learners.</p>
         <div style="margin-top:var(--spacing-lg); padding:var(--spacing-lg); background:#f9fbf9; border-radius:10px;">
           <h3>Welcome! 👋</h3>
           <p>This platform supports your learning with:</p>
           <ul style="margin-left:1.5rem; margin-top:0.5rem;">
-            <li>🎮 <strong>Interactive branching case studies</strong> — practise navigating complex ethical dilemmas with choice-based scenarios and feedback</li>
-            <li>📚 <strong>35+ social work theories and frameworks</strong> organised by category, drawn from Australian BSW/MSW curricula</li>
-            <li>📖 <strong>A social work encyclopedia</strong> covering key Australian topics, policies, and frameworks</li>
-            <li>📕 <strong>A comprehensive dictionary</strong> with 30+ key terms, A-Z navigation, and search</li>
-            <li>🌿 <strong>Self-care tools</strong> — breathing guide, reflective journal, and creative drawing space</li>
-            <li>✍️ <strong>Blog and academic readings</strong> on contemporary social work issues</li>
+            <li>🎮 <strong>Interactive branching case studies</strong></li>
+            <li>📚 <strong>35+ social work theories and frameworks</strong></li>
+            <li>📖 <strong>A social work encyclopedia</strong></li>
+            <li>📕 <strong>A comprehensive dictionary</strong></li>
+            <li>🌿 <strong>Self-care tools</strong></li>
+            <li>✍️ <strong>Blog and academic readings</strong></li>
           </ul>
         </div>
         <div class="theory-of-day-card">
@@ -1693,28 +1477,22 @@
           <h3>${theory.name}</h3>
           <p style="color:var(--muted); font-size:var(--text-sm);">${theory.origin}</p>
           <p style="margin-top:0.5rem;">${theory.desc}</p>
-          <button onclick="navigate('theories');setTimeout(()=>highlightTheory('${theory.id}'),400);" 
-            style="margin-top:1rem; padding:0.5rem 1.2rem; background:var(--primary); color:#fff; border:none; border-radius:6px; cursor:pointer; font-size:var(--text-base);">
-            Learn More →
-          </button>
-        </div>
-        <p style="margin-top:var(--spacing-xl); font-style:italic; color:var(--muted); text-align:center;">
-          "Social work is not just a profession — it's a commitment to human dignity, social justice, and the belief that change is possible."
-        </p>`;
+          <button onclick="navigate('theories')" style="margin-top:1rem; padding:0.5rem 1.2rem; background:var(--primary); color:#fff; border:none; border-radius:6px; cursor:pointer; font-size:var(--text-base);">Learn More →</button>
+        </div>`;
         }
 
         // ── CASE STUDIES ──
-        function renderCases(main) {
-            main.innerHTML = `
+        function renderCases(el) {
+            el.innerHTML = `
         <h1>🎮 Interactive Case Studies</h1>
-        <p style="color:var(--muted);">Each scenario presents a realistic ethical dilemma or practice situation. You'll make choices at each decision point and receive detailed feedback — like a "choose your own adventure" for social work practice.</p>
+        <p style="color:var(--muted);">Each scenario presents a realistic ethical dilemma. Make choices and receive detailed feedback.</p>
         <div class="card-grid auto-fit">
           ${caseStudies.map((cs, i) => `
             <div class="card" onclick="openGameCase(${i})" style="display:flex; flex-direction:column;">
               <h3>${cs.title}</h3>
-              <p style="color:var(--primary-light); font-size:var(--text-sm); margin:0.3rem 0;">Category: ${cs.category}</p>
+              <p style="color:var(--primary-light); font-size:var(--text-sm); margin:0.3rem 0;">${cs.category}</p>
               <p style="color:var(--muted); flex:1;">${cs.summary}</p>
-              <p style="margin-top:0.8rem; color:var(--primary); font-weight:600; font-size:var(--text-base);">▶ Play this scenario</p>
+              <p style="margin-top:0.8rem; color:var(--primary); font-weight:600;">▶ Play this scenario</p>
             </div>
           `).join('')}
         </div>`;
@@ -1722,12 +1500,10 @@
 
         function openGameCase(index) {
             const cs = caseStudies[index];
-            const overlay = document.getElementById('gameModal');
             const content = document.getElementById('gameModalContent');
             content.innerHTML = buildGameHTML(index, 0);
-            overlay.classList.add('show');
+            document.getElementById('gameModal').classList.add('show');
             content.scrollTop = 0;
-            overlay.scrollTop = 0;
         }
 
         function buildGameHTML(csIndex, stageIndex) {
@@ -1740,8 +1516,7 @@
         <div style="background:#f9fbf9; border-radius:8px; padding:var(--spacing-md); margin:1rem 0;">
           <h3 style="margin-top:0;">${stage.prompt}</h3>
           ${stage.choices.map((ch, i) => `
-            <button class="choice-btn" id="choice-${csIndex}-${stageIndex}-${i}" 
-              onclick="makeChoice(${csIndex}, ${stageIndex}, ${i})">${ch.text}</button>
+            <button class="choice-btn" onclick="makeChoice(${csIndex}, ${stageIndex}, ${i})">${ch.text}</button>
           `).join('')}
         </div>
         <div id="feedbackArea" style="display:none;"></div>
@@ -1753,12 +1528,8 @@
             const stage = cs.stages[stageIndex];
             const choice = stage.choices[choiceIndex];
 
-            document.querySelectorAll('.choice-btn').forEach(b => {
-                b.classList.remove('selected');
-                b.disabled = true;
-            });
-            document.getElementById(`choice-${csIndex}-${stageIndex}-${choiceIndex}`).classList.add('selected');
-
+            document.querySelectorAll('.choice-btn').forEach(b => { b.classList.remove('selected'); b.disabled = true; });
+            
             const feedbackArea = document.getElementById('feedbackArea');
             feedbackArea.style.display = 'block';
             feedbackArea.innerHTML = `
@@ -1770,24 +1541,15 @@
             const nextButton = document.getElementById('nextButton');
             if (choice.next && cs.stages.find(s => s.id === choice.next)) {
                 nextButton.style.display = 'block';
-                nextButton.innerHTML = `
-        <button onclick="goToStage(${csIndex}, '${choice.next}')" 
-          style="padding:0.6rem 1.5rem; background:var(--primary); color:#fff; border:none; border-radius:6px; cursor:pointer; font-size:var(--text-base); min-height:44px;">
-          Continue to Next Decision →
-        </button>`;
+                nextButton.innerHTML = `<button onclick="goToStage(${csIndex}, '${choice.next}')" style="padding:0.6rem 1.5rem; background:var(--primary); color:#fff; border:none; border-radius:6px; cursor:pointer; font-size:var(--text-base); min-height:44px;">Continue →</button>`;
             } else {
                 nextButton.style.display = 'block';
                 nextButton.innerHTML = `
         <div style="background:#f9fbf9; border-radius:8px; padding:var(--spacing-md); margin-top:1rem;">
-          <h3 style="color:var(--primary);">🧠 Final Reflection</h3>
           ${cs.reflection}
-          <p style="margin-top:1rem; font-style:italic; color:var(--muted);">Reflective question: What felt most challenging or uncomfortable in this scenario, and what might that tell you about your own values, assumptions, or growing edges as a practitioner?</p>
-          <button onclick="closeGameModal()" style="margin-top:1rem; padding:0.5rem 1.5rem; background:var(--primary); color:#fff; border:none; border-radius:6px; cursor:pointer; min-height:44px;">
-            Close Case Study
-          </button>
+          <button onclick="closeGameModal()" style="margin-top:1rem; padding:0.5rem 1.5rem; background:var(--primary); color:#fff; border:none; border-radius:6px; cursor:pointer; min-height:44px;">Close Case Study</button>
         </div>`;
             }
-            document.getElementById('gameModalContent').scrollTop = document.getElementById('gameModalContent').scrollHeight;
         }
 
         function goToStage(csIndex, stageId) {
@@ -1805,10 +1567,10 @@
         }
 
         // ── THEORIES ──
-        function renderTheories(main) {
-            main.innerHTML = `
+        function renderTheories(el) {
+            el.innerHTML = `
         <h1>📚 Social Work Theories & Frameworks</h1>
-        <p style="color:var(--muted);">Click any theory to explore it in detail. These theories and frameworks are drawn from Australian BSW and MSW program curricula, representing the core theoretical landscape of contemporary social work education.</p>
+        <p style="color:var(--muted);">Click any theory to explore it in detail.</p>
         ${theoryCategories.map(cat => `
           <div class="theory-category">
             <h3>${cat.cat}</h3>
@@ -1825,21 +1587,6 @@
         `).join('')}`;
         }
 
-        function highlightTheory(id) {
-            const el = document.getElementById('theory-' + id);
-            if (el) {
-                el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                el.style.borderColor = 'var(--accent)';
-                el.style.background = '#fff8e8';
-                el.style.boxShadow = '0 0 0 4px rgba(232,168,56,0.3)';
-                setTimeout(() => {
-                    el.style.borderColor = 'var(--border)';
-                    el.style.background = '#f9fbf9';
-                    el.style.boxShadow = '';
-                }, 3000);
-            }
-        }
-
         function openTheory(id) {
             const t = allTheories.find(t => t.id === id);
             if (!t) return;
@@ -1848,10 +1595,7 @@
         <h2 style="padding-right:40px;">${t.name}</h2>
         <p style="color:var(--muted);"><strong>Origin:</strong> ${t.origin}</p>
         <p style="margin:1rem 0;">${t.desc}</p>
-        ${t.full}
-        <p style="margin-top:1.5rem; padding:1rem; background:#f4f8f4; border-radius:8px; font-style:italic; color:var(--muted);">
-          💡 <strong>Reflective Prompt:</strong> How might ${t.name} apply in your current placement, future practice, or life experience? What would it look like — concretely — in action?
-        </p>`;
+        ${t.full}`;
             document.getElementById('theoryModal').classList.add('show');
             document.getElementById('theoryModalContent').scrollTop = 0;
         }
@@ -1861,30 +1605,26 @@
         }
 
         // ── THEORY OF THE DAY ──
-        function renderTheoryOfDay(main) {
+        function renderTheoryOfDay(el) {
             const today = new Date();
             const theory = allTheories[today.getDate() % allTheories.length];
-            main.innerHTML = `
+            el.innerHTML = `
         <h1>📅 Theory of the Day</h1>
-        <p style="color:var(--muted);">Each day, a different social work theory or framework is featured. Learn something new every visit!</p>
+        <p style="color:var(--muted);">A different theory featured each day.</p>
         <div class="theory-of-day-card">
           <h2 style="color:var(--primary);">${theory.name}</h2>
           <p style="color:var(--muted);"><strong>Origin:</strong> ${theory.origin}</p>
           <p style="margin:1rem 0;">${theory.desc}</p>
           ${theory.full}
-          <button onclick="navigate('theories');setTimeout(()=>highlightTheory('${theory.id}'),400);" 
-            style="margin-top:1rem; padding:0.5rem 1.2rem; background:var(--primary); color:#fff; border:none; border-radius:6px; cursor:pointer; font-size:var(--text-base);">
-            Browse All Theories →
-          </button>
-        </div>
-        <p style="color:var(--muted); margin-top:1rem; text-align:center;">👋 Come back tomorrow for a different theory!</p>`;
+          <button onclick="navigate('theories')" style="margin-top:1rem; padding:0.5rem 1.2rem; background:var(--primary); color:#fff; border:none; border-radius:6px; cursor:pointer;">Browse All Theories →</button>
+        </div>`;
         }
 
         // ── BLOG ──
-        function renderBlog(main) {
-            main.innerHTML = `
+        function renderBlog(el) {
+            el.innerHTML = `
         <h1>✍️ Blog & Academic Writings</h1>
-        <p style="color:var(--muted);">Short, reflective pieces on contemporary social work issues, drawing on Australian and international scholarship.</p>
+        <p style="color:var(--muted);">Reflective pieces on contemporary social work issues.</p>
         ${blogPosts.map(b => `
           <div style="background:#f9fbf9; border:2px solid var(--border); border-radius:10px; padding:var(--spacing-md); margin-bottom:var(--spacing-md);">
             <h2>${b.title}</h2>
@@ -1895,22 +1635,22 @@
         }
 
         // ── ENCYCLOPEDIA ──
-        function renderEncyclopedia(main, filter = '') {
+        function renderEncyclopedia(el, filter = '') {
             const entries = filter ?
                 encyclopediaEntries.filter(e => e.title.toLowerCase().includes(filter.toLowerCase()) || e.content.toLowerCase().includes(filter.toLowerCase())) :
                 encyclopediaEntries;
-            main.innerHTML = `
+            el.innerHTML = `
         <h1>📖 Social Work Encyclopedia</h1>
-        <p style="color:var(--muted);">Key topics, frameworks, and systems in Australian social work. Search or browse below.</p>
-        <input type="text" class="search-box" placeholder="Search encyclopedia topics..." 
-          value="${filter}" onkeyup="renderEncyclopediaSearch(this.value);" aria-label="Search encyclopedia">
+        <p style="color:var(--muted);">Key topics, frameworks, and systems in Australian social work.</p>
+        <input type="text" class="search-box" placeholder="Search encyclopedia topics..." value="${filter}" 
+          onkeyup="renderEncyclopediaSearch(this.value)" aria-label="Search encyclopedia">
         <div id="encyclopediaEntries">
           ${entries.map(e => `
             <div class="encyclopedia-entry">
               <h2>${e.title}</h2>
               ${e.content}
             </div>
-          `).join('') || '<p>No entries found matching your search. Try different keywords.</p>'}
+          `).join('') || '<p>No entries found. Try different keywords.</p>'}
         </div>`;
         }
 
@@ -1924,13 +1664,12 @@
         <div class="encyclopedia-entry">
           <h2>${e.title}</h2>
           ${e.content}
-        </div>
-      `).join('') || '<p>No entries found matching your search. Try different keywords.</p>';
+        </div>`).join('') || '<p>No entries found. Try different keywords.</p>';
             }
         }
 
         // ── DICTIONARY ──
-        function renderDictionary(main, filter = '') {
+        function renderDictionary(el, filter = '') {
             const letters = [...new Set(dictionaryTerms.map(t => t.term[0].toUpperCase()))].sort();
             let terms = dictionaryTerms;
             if (filter) {
@@ -1939,14 +1678,14 @@
                     dictionaryTerms.filter(t => t.term.toUpperCase().startsWith(f.toUpperCase())) :
                     dictionaryTerms.filter(t => t.term.toLowerCase().includes(f) || t.def.toLowerCase().includes(f));
             }
-            main.innerHTML = `
+            el.innerHTML = `
         <h1>📕 Social Work Dictionary</h1>
         <p style="color:var(--muted);">Key terms and concepts for social work students and practitioners.</p>
         <input type="text" class="search-box" placeholder="Search terms or definitions..." value="${filter}" 
-          onkeyup="renderDictionarySearch(this.value);" aria-label="Search dictionary">
+          onkeyup="renderDictionarySearch(this.value)" aria-label="Search dictionary">
         <div class="az-links">
-          ${letters.map(l => `<a href="javascript:void(0)" onclick="renderDictionaryLetter('${l}');">${l}</a>`).join('')}
-          <a href="javascript:void(0)" onclick="renderDictionaryLetter('');" style="background:#d0e8d0;">All</a>
+          ${letters.map(l => `<a href="javascript:void(0)" onclick="renderDictionaryLetter('${l}')">${l}</a>`).join('')}
+          <a href="javascript:void(0)" onclick="renderDictionaryLetter('')" style="background:#d0e8d0;">All</a>
         </div>
         <div id="dictionaryEntries">
           ${terms.map(t => `
@@ -1954,7 +1693,7 @@
               <h3>${t.term}</h3>
               <p>${t.def}</p>
             </div>
-          `).join('') || '<p>No terms found. Try a different search or letter.</p>'}
+          `).join('') || '<p>No terms found.</p>'}
         </div>`;
         }
 
@@ -1968,8 +1707,7 @@
         <div class="def-item">
           <h3>${t.term}</h3>
           <p>${t.def}</p>
-        </div>
-      `).join('') || '<p>No terms found. Try a different search.</p>';
+        </div>`).join('') || '<p>No terms found.</p>';
             }
         }
 
@@ -1983,47 +1721,44 @@
         <div class="def-item">
           <h3>${t.term}</h3>
           <p>${t.def}</p>
-        </div>
-      `).join('') || '<p>No terms found for this letter.</p>';
+        </div>`).join('') || '<p>No terms found.</p>';
             }
             const searchBox = document.querySelector('.search-box');
             if (searchBox) searchBox.value = letter || '';
         }
 
         // ── SELF-CARE ──
-        function renderSelfCare(main) {
-            main.innerHTML = `
+        function renderSelfCare(el) {
+            el.innerHTML = `
         <h1>🌿 Self-Care for Social Workers</h1>
-        <p style="color:var(--muted);">The AASW Code of Ethics (2020) recognises self-care as a professional obligation. Use these tools regularly to sustain yourself for this demanding and meaningful work.</p>
+        <p style="color:var(--muted);">The AASW Code of Ethics recognises self-care as a professional obligation.</p>
 
         <h2>🧘 4-4-6 Breathing Guide</h2>
-        <p style="color:var(--muted); text-align:center;">Inhale for 4 seconds, hold for 4 seconds, exhale for 6 seconds. Repeat.</p>
+        <p style="color:var(--muted); text-align:center;">Inhale 4s · Hold 4s · Exhale 6s</p>
         <div class="breathing-container">
           <div class="breathing-circle" id="breathingCircle" onclick="toggleBreathing()" role="button" aria-label="Start breathing exercise">
             Tap to Start<br>Breathing
           </div>
         </div>
-        <p style="text-align:center; color:var(--muted); font-size:var(--text-sm);" id="breathingText">Inhale 4s · Hold 4s · Exhale 6s</p>
+        <p style="text-align:center; color:var(--muted); font-size:var(--text-sm);" id="breathingText">Tap to begin</p>
 
         <h2>📝 Reflective Journal</h2>
-        <p style="color:var(--muted);">Use this space to process your thoughts, feelings, and experiences.</p>
-        <textarea id="journalEntry" placeholder="What am I feeling right now? What do I need? What am I learning about myself as a practitioner? What am I grateful for today?..." 
+        <textarea id="journalEntry" placeholder="What am I feeling right now? What do I need?..." 
           style="width:100%; height:180px; padding:1rem; border:2px solid var(--border); border-radius:8px; font-family:inherit; resize:vertical;"></textarea>
         <div style="margin-top:0.5rem; display:flex; gap:0.5rem; flex-wrap:wrap;">
           <button onclick="saveJournal()" class="btn btn-primary">Save Entry</button>
-          <button onclick="loadJournal()" class="btn btn-secondary">Load Last Saved</button>
+          <button onclick="loadJournal()" class="btn btn-secondary">Load Saved</button>
         </div>
         <p id="journalMsg" style="margin-top:0.5rem; color:var(--primary-light); font-size:var(--text-sm);"></p>
 
-        <h2>🎨 Creative Expression: Drawing Space</h2>
-        <p style="color:var(--muted);">Sometimes words aren't enough. Use this space to doodle, draw, or express yourself visually.</p>
+        <h2>🎨 Drawing Space</h2>
         <div class="canvas-wrapper">
-          <canvas id="drawCanvas" width="600" height="300" aria-label="Drawing canvas"></canvas>
+          <canvas id="drawCanvas" width="600" height="300"></canvas>
         </div>
         <div style="text-align:center; margin-top:0.8rem; display:flex; gap:0.5rem; justify-content:center; flex-wrap:wrap;">
-          <button onclick="clearDrawing()" class="btn btn-danger">Clear Canvas</button>
-          <button onclick="saveDrawing()" class="btn btn-primary">Save Drawing</button>
-          <button onclick="loadDrawing()" class="btn btn-secondary">Load Saved</button>
+          <button onclick="clearDrawing()" class="btn btn-danger">Clear</button>
+          <button onclick="saveDrawing()" class="btn btn-primary">Save</button>
+          <button onclick="loadDrawing()" class="btn btn-secondary">Load</button>
         </div>
         <p id="drawMsg" style="text-align:center; color:var(--primary-light); margin-top:0.5rem; font-size:var(--text-sm);"></p>`;
             setTimeout(initCanvas, 100);
@@ -2040,7 +1775,7 @@
                 breathingInterval = null;
                 circle.classList.remove('inhale', 'hold', 'exhale');
                 circle.innerHTML = 'Tap to Start<br>Breathing';
-                if (text) text.textContent = 'Inhale 4s · Hold 4s · Exhale 6s';
+                if (text) text.textContent = 'Tap to begin';
                 return;
             }
 
@@ -2049,37 +1784,32 @@
 
             function cycle() {
                 if (phase === 0) {
-                    circle.classList.add('inhale');
-                    circle.classList.remove('hold', 'exhale');
-                    circle.innerHTML = 'Breathe In<br><small>4 seconds</small>';
-                    if (text) text.textContent = 'Inhale slowly and deeply...';
+                    circle.classList.add('inhale'); circle.classList.remove('hold', 'exhale');
+                    circle.innerHTML = 'Breathe In<br><small>4s</small>';
+                    if (text) text.textContent = 'Inhale...';
                 } else if (phase === 1) {
-                    circle.classList.remove('inhale', 'exhale');
-                    circle.classList.add('hold');
-                    circle.innerHTML = 'Hold<br><small>4 seconds</small>';
-                    if (text) text.textContent = 'Hold gently at the top...';
+                    circle.classList.remove('inhale', 'exhale'); circle.classList.add('hold');
+                    circle.innerHTML = 'Hold<br><small>4s</small>';
+                    if (text) text.textContent = 'Hold...';
                 } else {
-                    circle.classList.remove('inhale', 'hold');
-                    circle.classList.add('exhale');
-                    circle.innerHTML = 'Breathe Out<br><small>6 seconds</small>';
-                    if (text) text.textContent = 'Release fully, let it all go...';
+                    circle.classList.remove('inhale', 'hold'); circle.classList.add('exhale');
+                    circle.innerHTML = 'Breathe Out<br><small>6s</small>';
+                    if (text) text.textContent = 'Exhale...';
                 }
                 phase = (phase + 1) % 3;
                 cycleCount++;
-
                 if (cycleCount >= 12) {
                     clearInterval(breathingInterval);
                     breathingInterval = null;
                     setTimeout(() => {
                         circle.classList.remove('inhale', 'hold', 'exhale');
                         circle.innerHTML = 'Tap to Start<br>Breathing';
-                        if (text) text.textContent = 'Inhale 4s · Hold 4s · Exhale 6s';
+                        if (text) text.textContent = 'Tap to begin';
                     }, 500);
                 }
             }
             cycle();
-            const durations = [4000, 4000, 6000];
-            breathingInterval = setInterval(() => cycle(), durations[phase === 0 ? 0 : phase === 1 ? 1 : 2]);
+            breathingInterval = setInterval(() => cycle(), phase === 0 ? 4000 : phase === 1 ? 4000 : 6000);
         }
 
         // ── JOURNAL ──
@@ -2088,26 +1818,14 @@
             const msg = document.getElementById('journalMsg');
             if (entry && entry.value.trim()) {
                 localStorage.setItem('swJournalV3', JSON.stringify({ text: entry.value, date: new Date().toLocaleString() }));
-                if (msg) {
-                    msg.textContent = '✓ Entry saved at ' + new Date().toLocaleTimeString();
-                    setTimeout(() => { msg.textContent = ''; }, 3500);
-                }
-            } else if (msg) {
-                msg.textContent = 'Please write something first.';
-                setTimeout(() => { msg.textContent = ''; }, 2500);
+                if (msg) { msg.textContent = '✓ Saved at ' + new Date().toLocaleTimeString(); setTimeout(() => msg.textContent = '', 3500); }
             }
         }
 
         function loadJournal() {
             const saved = JSON.parse(localStorage.getItem('swJournalV3') || 'null');
             const entry = document.getElementById('journalEntry');
-            const msg = document.getElementById('journalMsg');
-            if (saved && entry) {
-                entry.value = `[Last saved: ${saved.date}]\n\n${saved.text}`;
-            } else if (msg) {
-                msg.textContent = 'No saved journal entries found.';
-                setTimeout(() => { msg.textContent = ''; }, 3000);
-            }
+            if (saved && entry) entry.value = `[Saved: ${saved.date}]\n\n${saved.text}`;
         }
 
         // ── DRAWING ──
@@ -2115,110 +1833,38 @@
             canvas = document.getElementById('drawCanvas');
             if (!canvas) return;
             ctx = canvas.getContext('2d');
-
-            function getPos(e) {
+            const getPos = e => {
                 const rect = canvas.getBoundingClientRect();
-                const scaleX = canvas.width / rect.width;
-                const scaleY = canvas.height / rect.height;
-                return {
-                    x: (e.clientX - rect.left) * scaleX,
-                    y: (e.clientY - rect.top) * scaleY
-                };
-            }
-
-            canvas.addEventListener('mousedown', e => {
-                drawing = true;
-                const pos = getPos(e);
-                ctx.beginPath();
-                ctx.moveTo(pos.x, pos.y);
-            });
-            canvas.addEventListener('mousemove', e => {
-                if (!drawing) return;
-                const pos = getPos(e);
-                ctx.lineWidth = 3;
-                ctx.lineCap = 'round';
-                ctx.strokeStyle = '#2c5f3f';
-                ctx.lineTo(pos.x, pos.y);
-                ctx.stroke();
-            });
-            canvas.addEventListener('mouseup', () => drawing = false);
-            canvas.addEventListener('mouseout', () => drawing = false);
-
-            canvas.addEventListener('touchstart', e => {
-                e.preventDefault();
-                drawing = true;
-                const pos = getPos(e.touches[0]);
-                ctx.beginPath();
-                ctx.moveTo(pos.x, pos.y);
-            }, { passive: false });
-            canvas.addEventListener('touchmove', e => {
-                e.preventDefault();
-                if (!drawing) return;
-                const pos = getPos(e.touches[0]);
-                ctx.lineWidth = 3;
-                ctx.lineCap = 'round';
-                ctx.strokeStyle = '#2c5f3f';
-                ctx.lineTo(pos.x, pos.y);
-                ctx.stroke();
-            }, { passive: false });
+                return { x: (e.clientX - rect.left) * (canvas.width / rect.width), y: (e.clientY - rect.top) * (canvas.height / rect.height) };
+            };
+            canvas.onmousedown = e => { drawing = true; const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); };
+            canvas.onmousemove = e => { if (!drawing) return; const p = getPos(e); ctx.lineWidth = 3; ctx.lineCap = 'round'; ctx.strokeStyle = '#2c5f3f'; ctx.lineTo(p.x, p.y); ctx.stroke(); };
+            canvas.onmouseup = canvas.onmouseout = () => drawing = false;
+            canvas.addEventListener('touchstart', e => { e.preventDefault(); drawing = true; const p = getPos(e.touches[0]); ctx.beginPath(); ctx.moveTo(p.x, p.y); }, { passive: false });
+            canvas.addEventListener('touchmove', e => { e.preventDefault(); if (!drawing) return; const p = getPos(e.touches[0]); ctx.lineWidth = 3; ctx.lineCap = 'round'; ctx.strokeStyle = '#2c5f3f'; ctx.lineTo(p.x, p.y); ctx.stroke(); }, { passive: false });
             canvas.addEventListener('touchend', () => drawing = false);
         }
 
-        function clearDrawing() {
-            if (ctx && canvas) ctx.clearRect(0, 0, canvas.width, canvas.height);
-        }
-
-        function saveDrawing() {
-            if (canvas) {
-                localStorage.setItem('swDrawingV3', canvas.toDataURL());
-                const msg = document.getElementById('drawMsg');
-                if (msg) {
-                    msg.textContent = '✓ Drawing saved!';
-                    setTimeout(() => { msg.textContent = ''; }, 3000);
-                }
-            }
-        }
-
+        function clearDrawing() { if (ctx && canvas) ctx.clearRect(0, 0, canvas.width, canvas.height); }
+        function saveDrawing() { if (canvas) { localStorage.setItem('swDrawingV3', canvas.toDataURL()); const m = document.getElementById('drawMsg'); if (m) { m.textContent = '✓ Saved!'; setTimeout(() => m.textContent = '', 3000); } } }
         function loadDrawing() {
             if (!canvas || !ctx) return;
             const saved = localStorage.getItem('swDrawingV3');
-            const msg = document.getElementById('drawMsg');
-            if (saved) {
-                const img = new Image();
-                img.onload = () => ctx.drawImage(img, 0, 0);
-                img.src = saved;
-                if (msg) {
-                    msg.textContent = '✓ Drawing loaded!';
-                    setTimeout(() => { msg.textContent = ''; }, 3000);
-                }
-            } else if (msg) {
-                msg.textContent = 'No saved drawing found.';
-                setTimeout(() => { msg.textContent = ''; }, 3000);
-            }
+            if (saved) { const img = new Image(); img.onload = () => ctx.drawImage(img, 0, 0); img.src = saved; }
         }
 
         // ──────────────────────────────────────────────
         //  MODAL CLOSE HANDLERS
         // ──────────────────────────────────────────────
-        document.addEventListener('keydown', e => {
-            if (e.key === 'Escape') {
-                closeGameModal();
-                closeTheoryModal();
-            }
-        });
-
-        document.getElementById('gameModal').addEventListener('click', function(e) {
-            if (e.target === this) closeGameModal();
-        });
-        document.getElementById('theoryModal').addEventListener('click', function(e) {
-            if (e.target === this) closeTheoryModal();
-        });
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeGameModal(); closeTheoryModal(); } });
+        document.getElementById('gameModal').addEventListener('click', function(e) { if (e.target === this) closeGameModal(); });
+        document.getElementById('theoryModal').addEventListener('click', function(e) { if (e.target === this) closeTheoryModal(); });
 
         // ──────────────────────────────────────────────
         //  INIT
         // ──────────────────────────────────────────────
         window.onload = () => {
-            renderSection('home');
+            renderSection('home', document.getElementById('home-section'));
         };
     </script>
 </body>
