@@ -159,14 +159,15 @@
             touch-action: manipulation;
             flex-shrink: 0;
         }
-        nav button:hover {
-            background: rgba(255,255,255,0.2);
+               nav button:hover {
+            filter: brightness(0.95);
+            transform: translateY(-1px);
         }
         nav button.active {
-            background: var(--primary-light);
-            border-color: var(--primary-light);
-            font-weight: 600;
+            font-weight: 700;
             transform: translateY(-1px);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            border-width: 2px;
         }
         nav button:active {
             transform: scale(0.96);
@@ -193,6 +194,15 @@
         .section.active {
             display: block;
         }
+        /* Pastel page backgrounds matching nav buttons */
+        #home-section { background: linear-gradient(180deg, #e8f5e9 0%, #ffffff 30%); }
+        #cases-section { background: linear-gradient(180deg, #fff8e1 0%, #ffffff 30%); }
+        #theories-section { background: linear-gradient(180deg, #e3f2fd 0%, #ffffff 30%); }
+        #theoryOfDay-section { background: linear-gradient(180deg, #fce4ec 0%, #ffffff 30%); }
+        #blog-section { background: linear-gradient(180deg, #ede7f6 0%, #ffffff 30%); }
+        #encyclopedia-section { background: linear-gradient(180deg, #e0f2f1 0%, #ffffff 30%); }
+        #dictionary-section { background: linear-gradient(180deg, #fff3e0 0%, #ffffff 30%); }
+        #selfcare-section { background: linear-gradient(180deg, #e8f5e9 0%, #ffffff 30%); }
 
         @keyframes fadeSlideIn {
             from {
@@ -842,14 +852,14 @@
     <!-- ═══════════════ NAVIGATION ═══════════════ -->
     <nav>
         <div class="nav-container">
-            <button onclick="navigate('home')" class="active" data-nav="home">🏠 Home</button>
-            <button onclick="navigate('cases')" data-nav="cases">🎮 Case Studies</button>
-            <button onclick="navigate('theories')" data-nav="theories">📚 Theories</button>
-            <button onclick="navigate('theoryOfDay')" data-nav="theoryOfDay">📅 Theory of Day</button>
-            <button onclick="navigate('blog')" data-nav="blog">✍️ Blog</button>
-            <button onclick="navigate('encyclopedia')" data-nav="encyclopedia">📖 Encyclopedia</button>
-            <button onclick="navigate('dictionary')" data-nav="dictionary">📕 Dictionary</button>
-            <button onclick="navigate('selfcare')" data-nav="selfcare">🌿 Self-Care</button>
+             <button onclick="navigate('home')" class="active" data-nav="home" style="background:#c8e6c9; color:#2c5f3f; border:1px solid #a5d6a7;">🏠 Home</button>
+            <button onclick="navigate('cases')" data-nav="cases" style="background:#ffecb3; color:#5d4037; border:1px solid #ffe082;">🎮 Cases</button>
+            <button onclick="navigate('theories')" data-nav="theories" style="background:#bbdefb; color:#1a3a5c; border:1px solid #90caf9;">📚 Theories</button>
+            <button onclick="navigate('theoryOfDay')" data-nav="theoryOfDay" style="background:#f8bbd0; color:#5d1a2c; border:1px solid #f48fb1;">📅 Theory of Day</button>
+            <button onclick="navigate('blog')" data-nav="blog" style="background:#d1c4e9; color:#3d245c; border:1px solid #b39ddb;">✍️ Blog</button>
+            <button onclick="navigate('encyclopedia')" data-nav="encyclopedia" style="background:#b2dfdb; color:#1a4a44; border:1px solid #80cbc4;">📖 Encyclopedia</button>
+            <button onclick="navigate('dictionary')" data-nav="dictionary" style="background:#ffe0b2; color:#5d3a1a; border:1px solid #ffcc80;">📕 Dictionary</button>
+            <button onclick="navigate('selfcare')" data-nav="selfcare" style="background:#c8e6c9; color:#2c5f3f; border:1px solid #a5d6a7;">🌿 Self-Care</button>
         </div>
     </nav>
 
@@ -1568,9 +1578,10 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        function renderSection(id) {
+               function renderSection(id) {
             const main = document.getElementById('mainContent');
             main.className = 'section active';
+            main.id = id + '-section';
             switch (id) {
                 case 'home': renderHome(main); break;
                 case 'cases': renderCases(main); break;
